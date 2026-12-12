@@ -8,8 +8,8 @@
 
 | Stage | Modules |
 |---|---|
-| Current | Event operations, Ticket operations |
-| Next | Coupon management and more |
+| Current | Event & Ticket operations, Coupon management (Coupon may come first) |
+| Next | More modules (TBD) |
 
 System specification, code architecture, and the UI design system will be defined as the project progresses.
 
@@ -21,6 +21,46 @@ System specification, code architecture, and the UI design system will be define
 - ESLint via `@nuxt/eslint`
 - Vitest + Playwright via `@nuxt/test-utils`
 - pnpm
+
+## Project structure
+
+Code is grouped by type first, using Nuxt's standard directories under `app/`:
+
+```
+app/
+  assets/        components/    composables/
+  layouts/       middleware/    pages/
+  stores/        types/         utils/
+```
+
+| What | Naming | Example |
+|---|---|---|
+| Folders | kebab-case | `components/ticket-type/` |
+| Components, types | PascalCase | `TicketCard.vue`, `Ticket.ts` |
+| Pages, layouts, middleware | kebab-case | `pages/[companyId]/ticket/[id].vue` |
+| Composables, stores, utils | camelCase | `useTicketFilter.ts`, `useTicketStore.ts` |
+
+### Routes
+
+A user can belong to several companies, so company-owned pages are scoped by company first:
+
+| URL | Page |
+|---|---|
+| `/` | Landing page |
+| `/:companyId` | Dashboard: summary of all modules; `?module=coupon` shows one |
+| `/:companyId/ticket/...` | Ticket module, e.g. `/acme/ticket` |
+| `/:companyId/coupon/...` | Coupon module, e.g. `/acme/coupon` |
+| anything else | Redirects to `/` |
+
+Non-company top-level pages (e.g. `/login`) must be static pages; their names can't be used as company IDs.
+
+### API
+
+The backend is developed separately. Until it's ready, the frontend talks to a **mock API** built from Nuxt server routes:
+
+- Mock endpoints live in `server/mock/api/` (e.g. `server/mock/api/health.get.ts` → `GET /api/health`) and run **only in `pnpm dev`**; they are not part of production builds.
+- All requests go through one client (`app/plugins/api.ts`) and the `useApi()` composable.
+- To use a real backend, set `NUXT_PUBLIC_API_BASE`, e.g. `NUXT_PUBLIC_API_BASE=https://api.example.com`. Deployed environments must set it.
 
 ## Getting started
 
