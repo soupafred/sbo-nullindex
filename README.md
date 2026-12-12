@@ -54,6 +54,14 @@ A user can belong to several companies, so company-owned pages are scoped by com
 
 Non-company top-level pages (e.g. `/login`) must be static pages; their names can't be used as company IDs.
 
+### API
+
+The backend is developed separately. Until it's ready, the frontend talks to a **mock API** built from Nuxt server routes:
+
+- Mock endpoints live in `server/mock/api/` (e.g. `server/mock/api/health.get.ts` → `GET /api/health`) and run **only in `pnpm dev`**; they are not part of production builds.
+- All requests go through one client (`app/plugins/api.ts`) and the `useApi()` composable.
+- To use a real backend, set `NUXT_PUBLIC_API_BASE`, e.g. `NUXT_PUBLIC_API_BASE=https://api.example.com`. Deployed environments must set it.
+
 ## Getting started
 
 ```bash
