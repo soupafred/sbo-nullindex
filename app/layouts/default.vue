@@ -12,11 +12,15 @@ const companyId = computed(() => route.params.companyId as string | undefined)
           Something
         </NuxtLink>
         <template v-if="companyId">
-          <NuxtLink :to="`/${companyId}/ticket`">
-            Tickets
+          <NuxtLink :to="`/${companyId}`">
+            Dashboard
           </NuxtLink>
-          <NuxtLink :to="`/${companyId}/coupon`">
-            Coupons
+          <NuxtLink
+            v-for="m in COMPANY_MODULES"
+            :key="m.key"
+            :to="`/${companyId}/${m.key}`"
+          >
+            {{ m.label }}
           </NuxtLink>
         </template>
       </nav>

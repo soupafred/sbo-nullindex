@@ -47,7 +47,7 @@ A user can belong to several companies, so company-owned pages are scoped by com
 | URL | Page |
 |---|---|
 | `/` | Landing page |
-| `/:companyId` | Redirects to `/:companyId/ticket` |
+| `/:companyId` | Dashboard: summary of all modules; `?module=coupon` shows one |
 | `/:companyId/ticket/...` | Ticket module, e.g. `/acme/ticket` |
 | `/:companyId/coupon/...` | Coupon module, e.g. `/acme/coupon` |
 | anything else | Redirects to `/` |
