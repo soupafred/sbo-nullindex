@@ -6,8 +6,5 @@ useHead({ title: 'Something' })
   <section>
     <h1>Something</h1>
     <p>Event &amp; ticket back office by nullindex.</p>
-    <NuxtLink to="/ticket">
-      Go to tickets
-    </NuxtLink>
   </section>
 </template>

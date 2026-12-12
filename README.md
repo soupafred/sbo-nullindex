@@ -37,10 +37,21 @@ app/
 |---|---|---|
 | Folders | kebab-case | `components/ticket-type/` |
 | Components, types | PascalCase | `TicketCard.vue`, `Ticket.ts` |
-| Pages, layouts, middleware | kebab-case | `pages/ticket/[id].vue` |
+| Pages, layouts, middleware | kebab-case | `pages/[companyId]/ticket/[id].vue` |
 | Composables, stores, utils | camelCase | `useTicketFilter.ts`, `useTicketStore.ts` |
 
-Routes: `/` is the landing page, ticket features live under `/ticket/...`, and unknown URLs redirect to `/`.
+### Routes
+
+A user can belong to several companies, so company-owned pages are scoped by company first:
+
+| URL | Page |
+|---|---|
+| `/` | Landing page |
+| `/:companyId` | Redirects to `/:companyId/ticket` |
+| `/:companyId/ticket/...` | Ticket module, e.g. `/acme/ticket` |
+| anything else | Redirects to `/` |
+
+Non-company top-level pages (e.g. `/login`) must be static pages; their names can't be used as company IDs.
 
 ## Getting started
 
