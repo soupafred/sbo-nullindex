@@ -8,8 +8,8 @@
 
 | Stage | Modules |
 |---|---|
-| Current | Event operations, Ticket operations |
-| Next | Coupon management and more |
+| Current | Event & Ticket operations, Coupon management (Coupon may come first) |
+| Next | More modules (TBD) |
 
 System specification, code architecture, and the UI design system will be defined as the project progresses.
 
@@ -49,6 +49,7 @@ A user can belong to several companies, so company-owned pages are scoped by com
 | `/` | Landing page |
 | `/:companyId` | Redirects to `/:companyId/ticket` |
 | `/:companyId/ticket/...` | Ticket module, e.g. `/acme/ticket` |
+| `/:companyId/coupon/...` | Coupon module, e.g. `/acme/coupon` |
 | anything else | Redirects to `/` |
 
 Non-company top-level pages (e.g. `/login`) must be static pages; their names can't be used as company IDs.
