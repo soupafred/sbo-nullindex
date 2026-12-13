@@ -29,6 +29,7 @@
   --neutral-50: #f4f6f6;
   --neutral-100: #ebeeee;
   --neutral-150: #e2e6e6;
+  --neutral-175: #d9dede;
   --neutral-200: #c9cfcf;
   --neutral-300: #a9b1b2;
   --neutral-400: #858e90;
@@ -38,6 +39,7 @@
   --neutral-750: #2a2e30;
   --neutral-800: #25292b;
   --neutral-850: #191c1d;
+  --neutral-875: #141718;
   --neutral-900: #0f1112;
   --neutral-950: #0b0d0e;
 
@@ -104,11 +106,11 @@
 
 /* ------------------------------------------- Semantic color · light-dark */
 :root {
-  /* Background */
-  --bg-default: light-dark(var(--neutral-0), var(--neutral-900));
+  /* Background — default = raised in both modes; surface sits between canvas and raised */
+  --bg-default: light-dark(var(--neutral-0), var(--neutral-850));
   --bg-canvas: light-dark(#f2f4f4, var(--neutral-900));
   --bg-raised: light-dark(var(--neutral-0), var(--neutral-850));
-  --bg-surface: light-dark(var(--neutral-50), var(--neutral-850));
+  --bg-surface: light-dark(var(--neutral-50), var(--neutral-875));
   --bg-inverse: light-dark(var(--neutral-950), var(--neutral-25));
 
   /* Border */
@@ -131,7 +133,7 @@
   --action-primary-pressed: light-dark(var(--neutral-700), var(--neutral-200));
   --action-on-primary: light-dark(var(--neutral-0), var(--neutral-950));
   --action-secondary: light-dark(var(--neutral-150), var(--neutral-800));
-  --action-secondary-hover: light-dark(#d9dede, var(--neutral-700));
+  --action-secondary-hover: light-dark(var(--neutral-175), var(--neutral-700));
   --action-secondary-pressed: light-dark(var(--neutral-200), var(--neutral-600));
   --action-on-secondary: light-dark(var(--neutral-950), var(--neutral-25));
   --action-disabled: light-dark(var(--neutral-50), var(--neutral-850));
@@ -216,8 +218,9 @@
   --radius-xl: 16px;
   --radius-full: 999px;
 
-  --size-control-md: 36px;
-  --size-control-sm: 32px;
+  --size-control-md: 36px; /* buttons, inputs, nav items */
+  --size-control-sm: 32px; /* dense toolbars, table cells */
+  --size-tab: 40px;
   --size-row-default: 44px;
   --size-row-compact: 36px;
   --size-row-header: 40px;
@@ -227,10 +230,22 @@
 }
 
 /* --------------------------------------------------------------- Elevation */
+/*
+ * Switches with the color mode (light: elevation/*, dark: elevation/dark/*).
+ * Always pair a shadow with a 1px var(--border-default) border.
+ * Layer offsets match between modes, so each layer's color is light-dark();
+ * dark sm has one layer, so its second layer is transparent.
+ */
 :root {
-  --elevation-sm: 0 1px 2px #0b0d0e0d, 0 1px 3px #0b0d0e0a;
-  --elevation-md: 0 2px 6px #0b0d0e0f, 0 8px 24px #0b0d0e1f;
-  --elevation-lg: 0 4px 12px #0b0d0e14, 0 24px 48px #0b0d0e29;
+  --elevation-sm:
+    0 1px 2px light-dark(#0b0d0e0d, #00000052),
+    0 1px 3px light-dark(#0b0d0e0a, transparent);
+  --elevation-md:
+    0 2px 6px light-dark(#0b0d0e0f, #00000052),
+    0 8px 24px light-dark(#0b0d0e1f, #00000066);
+  --elevation-lg:
+    0 4px 12px light-dark(#0b0d0e14, #00000066),
+    0 24px 48px light-dark(#0b0d0e29, #0000007a);
 }
 
 /* ------------------------------------------------------------------ Motion */
