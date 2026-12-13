@@ -33,7 +33,7 @@ The theme follows the system setting by default. A person can choose Light or Da
 
 - English and Khmer via `@nuxtjs/i18n`. The language is a preference, not part of the URL: the first visit follows the browser language, then the `locale` cookie. Messages live in `i18n/locales/en.json` and `km.json`.
 - Numbers use Latin digits in both languages. Number fields accept Latin digits only; free text keeps what was typed.
-- Display every number, amount and date through `useFormat()` (`app/utils/format.ts`), which follows the Style Guide: `1,284`, `12.4K`, `+8.2%`, `$1,240.00`, `5,000,000៛`, `13 Dec 2026, 19:30`, `13–15 Dec 2026`, `5 min ago`. Dates are shown in a fixed time zone (default `Asia/Phnom_Penh`).
+- Display every number, amount and date through `useFormat()` (`app/utils/format.ts`), which follows the Style Guide: `1,284`, `12.4K`, `+8.2%`, `$1,240.00`, `5,000,000៛`, `13 Dec 2026, 19:30`, `13–15 Dec 2026`, `5 min ago`. Dates follow the company's settings (`useFormatSettings()`): a date format (`13 Dec 2026`, `Dec 13, 2026`, `13/12/2026` or `2026-12-13`), short or long month names (`Dec` / `December`) and a time zone (default `Asia/Phnom_Penh`), so a company's reports read the same for all its operators.
 - The API returns raw numbers and ISO 8601 dates, never pre-formatted strings.
 
 ## Tech stack
