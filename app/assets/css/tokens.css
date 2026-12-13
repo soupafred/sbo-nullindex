@@ -1,0 +1,252 @@
+/*
+ * Design tokens — Something design system v0.1 (Draft).
+ * Source: Figma "Draft" › Style Guide. Figma `group/name` → `--group-name`.
+ *
+ * Components use SEMANTIC tokens only (bg, text, border, action, accent, status, chart,
+ * space, radius, size, elevation, motion). Primitive ramps exist to build them.
+ *
+ * Theme: semantic colors are `light-dark(<light>, <dark>)`, resolved by `color-scheme`.
+ * Default follows the system; `<html data-theme="light|dark">` forces one.
+ */
+
+/* ---------------------------------------------------------------- Theme */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- Primitives */
+:root {
+  --neutral-0: #ffffff;
+  --neutral-25: #f5f7f7;
+  --neutral-50: #f4f6f6;
+  --neutral-100: #ebeeee;
+  --neutral-150: #e2e6e6;
+  --neutral-200: #c9cfcf;
+  --neutral-300: #a9b1b2;
+  --neutral-400: #858e90;
+  --neutral-500: #5e6668;
+  --neutral-600: #464d4f;
+  --neutral-700: #2f3436;
+  --neutral-750: #2a2e30;
+  --neutral-800: #25292b;
+  --neutral-850: #191c1d;
+  --neutral-900: #0f1112;
+  --neutral-950: #0b0d0e;
+
+  --mint-50: #eafcf8;
+  --mint-100: #d1faef;
+  --mint-200: #a7f4e1;
+  --mint-300: #71eecf;
+  --mint-400: #2ee6b8;
+  --mint-500: #22cda2;
+  --mint-600: #16b48d;
+  --mint-700: #148f71;
+  --mint-800: #116e58;
+  --mint-900: #0f4c3e;
+  --mint-950: #0d322a;
+
+  --green-50: #ecfaf2;
+  --green-100: #d5f4e3;
+  --green-200: #aeebc9;
+  --green-300: #7cdea8;
+  --green-400: #3fcf7f;
+  --green-500: #31ba6e;
+  --green-600: #23a55c;
+  --green-700: #1e844b;
+  --green-800: #19653b;
+  --green-900: #14472c;
+  --green-950: #102e1f;
+
+  --amber-50: #fef7ec;
+  --amber-100: #fdeed4;
+  --amber-200: #fbdeae;
+  --amber-300: #f8c97b;
+  --amber-400: #f5b03d;
+  --amber-500: #e09822;
+  --amber-600: #cc8106;
+  --amber-700: #a26708;
+  --amber-800: #7b5009;
+  --amber-900: #54390b;
+  --amber-950: #35270c;
+
+  --red-50: #fff0f0;
+  --red-100: #ffdede;
+  --red-200: #ffc1c1;
+  --red-300: #ff9a9a;
+  --red-400: #ff6b6b;
+  --red-500: #ee5757;
+  --red-600: #dc4343;
+  --red-700: #ae3737;
+  --red-800: #842c2d;
+  --red-900: #5a2222;
+  --red-950: #39191a;
+
+  --blue-50: #f2f6ff;
+  --blue-100: #e2ebff;
+  --blue-200: #c7d8ff;
+  --blue-300: #a5c0ff;
+  --blue-400: #7aa2ff;
+  --blue-500: #5e8cf8;
+  --blue-600: #4277f1;
+  --blue-700: #3660bf;
+  --blue-800: #2b4a92;
+  --blue-900: #203564;
+  --blue-950: #172440;
+}
+
+/* ------------------------------------------- Semantic color · light-dark */
+:root {
+  /* Background */
+  --bg-default: light-dark(var(--neutral-0), var(--neutral-900));
+  --bg-canvas: light-dark(#f2f4f4, var(--neutral-900));
+  --bg-raised: light-dark(var(--neutral-0), var(--neutral-850));
+  --bg-surface: light-dark(var(--neutral-50), var(--neutral-850));
+  --bg-inverse: light-dark(var(--neutral-950), var(--neutral-25));
+
+  /* Border */
+  --border-default: light-dark(var(--neutral-150), var(--neutral-750));
+  --border-strong: light-dark(var(--neutral-200), var(--neutral-600));
+  --border-focus: var(--mint-400);
+  --border-input: var(--neutral-400);
+  --border-input-hover: light-dark(var(--neutral-500), var(--neutral-300));
+  --border-focus-ring: light-dark(var(--neutral-950), var(--mint-400));
+
+  /* Text */
+  --text-primary: light-dark(var(--neutral-950), var(--neutral-25));
+  --text-secondary: light-dark(var(--neutral-500), var(--neutral-400));
+  --text-disabled: light-dark(var(--neutral-300), var(--neutral-600));
+  --text-inverse: light-dark(var(--neutral-0), var(--neutral-950));
+
+  /* Action */
+  --action-primary: light-dark(var(--neutral-950), var(--neutral-25));
+  --action-primary-hover: light-dark(var(--neutral-800), var(--neutral-150));
+  --action-primary-pressed: light-dark(var(--neutral-700), var(--neutral-200));
+  --action-on-primary: light-dark(var(--neutral-0), var(--neutral-950));
+  --action-secondary: light-dark(var(--neutral-150), var(--neutral-800));
+  --action-secondary-hover: light-dark(#d9dede, var(--neutral-700));
+  --action-secondary-pressed: light-dark(var(--neutral-200), var(--neutral-600));
+  --action-on-secondary: light-dark(var(--neutral-950), var(--neutral-25));
+  --action-disabled: light-dark(var(--neutral-50), var(--neutral-850));
+
+  /* Accent — fill only; never text or thin lines on light backgrounds */
+  --accent-default: var(--mint-400);
+  --accent-subtle: light-dark(var(--mint-50), var(--mint-950));
+  --accent-on: var(--neutral-950);
+
+  /* Status · success */
+  --status-success-default: light-dark(var(--green-600), var(--green-400));
+  --status-success-text: light-dark(var(--green-800), var(--green-300));
+  --status-success-tint: light-dark(#23a55c24, #3fcf7f29);
+  --status-success-border: light-dark(#23a55c4d, #3fcf7f4d);
+  --status-success-on: var(--neutral-950);
+
+  /* Status · warning */
+  --status-warning-default: light-dark(var(--amber-600), var(--amber-400));
+  --status-warning-text: light-dark(var(--amber-800), var(--amber-300));
+  --status-warning-tint: light-dark(#cc810624, #f5b03d29);
+  --status-warning-border: light-dark(#cc81064d, #f5b03d4d);
+  --status-warning-on: var(--neutral-950);
+
+  /* Status · danger */
+  --status-danger-default: light-dark(var(--red-600), var(--red-400));
+  --status-danger-text: light-dark(var(--red-700), var(--red-300));
+  --status-danger-tint: light-dark(#dc434324, #ff6b6b29);
+  --status-danger-border: light-dark(#dc43434d, #ff6b6b4d);
+  --status-danger-on: light-dark(var(--neutral-0), var(--neutral-950));
+  --status-danger-solid: light-dark(var(--red-700), var(--red-400));
+
+  /* Status · info */
+  --status-info-default: light-dark(var(--blue-600), var(--blue-400));
+  --status-info-text: light-dark(var(--blue-700), var(--blue-300));
+  --status-info-tint: light-dark(#4277f124, #7aa2ff29);
+  --status-info-border: light-dark(#4277f14d, #7aa2ff4d);
+  --status-info-on: light-dark(var(--neutral-0), var(--neutral-950));
+  --status-info-solid: light-dark(var(--blue-700), var(--blue-400));
+
+  /* Focus halo outside the ring: mint 45% in light; none in dark (ring is mint) */
+  --focus-halo: light-dark(#2ee6b873, transparent);
+
+  /* Charts */
+  --chart-series-1: light-dark(#2370cd, #338ced);
+  --chart-series-2: light-dark(#e0601f, #e76624);
+  --chart-series-3: light-dark(#00977a, #00a888);
+  --chart-series-4: light-dark(#c98a00, #d28e05);
+  --chart-series-5: light-dark(#d9548c, #e24d8b);
+  --chart-series-6: light-dark(#6a4ce2, #9887ef);
+  --chart-single: light-dark(var(--neutral-700), var(--neutral-200));
+  --chart-highlight: var(--mint-400);
+  --chart-muted: light-dark(var(--neutral-200), var(--neutral-600));
+  --chart-grid: light-dark(var(--neutral-100), var(--neutral-800));
+  --chart-axis: light-dark(var(--neutral-300), var(--neutral-600));
+  --chart-sequential-1: light-dark(var(--blue-100), var(--blue-900));
+  --chart-sequential-2: light-dark(var(--blue-300), var(--blue-700));
+  --chart-sequential-3: var(--blue-500);
+  --chart-sequential-4: light-dark(var(--blue-700), var(--blue-300));
+  --chart-sequential-5: light-dark(var(--blue-900), var(--blue-100));
+}
+
+/* ------------------------------------------------------ Space, radius, size */
+:root {
+  --space-0: 0;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  --size-control-md: 36px;
+  --size-control-sm: 32px;
+  --size-row-default: 44px;
+  --size-row-compact: 36px;
+  --size-row-header: 40px;
+  --size-topbar: 56px;
+  --size-sidebar-collapsed: 64px;
+  --size-sidebar-expanded: 240px;
+}
+
+/* --------------------------------------------------------------- Elevation */
+:root {
+  --elevation-sm: 0 1px 2px #0b0d0e0d, 0 1px 3px #0b0d0e0a;
+  --elevation-md: 0 2px 6px #0b0d0e0f, 0 8px 24px #0b0d0e1f;
+  --elevation-lg: 0 4px 12px #0b0d0e14, 0 24px 48px #0b0d0e29;
+}
+
+/* ------------------------------------------------------------------ Motion */
+:root {
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-moderate: 240ms;
+  --duration-slow: 320ms;
+  --duration-shimmer: 1400ms;
+  --duration-toast-visible: 6s;
+  --delay-spinner: 300ms;
+  --delay-tooltip: 400ms;
+
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --easing-linear: linear;
+}
