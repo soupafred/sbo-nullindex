@@ -1,0 +1,42 @@
+/*
+ * Base element styles built on the tokens. Keep this minimal: component styles
+ * belong to components.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: var(--type-body-md);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * Khmer has no spaces between words. Browsers' default line breaking (ICU dictionary)
+ * already breaks Khmer at word boundaries, so don't override word-break; insert
+ * zero-width spaces in long generated strings instead.
+ */
+
+/*
+ * Focus ring: 2px border/focus-ring on every interactive element, keyboard focus only.
+ * Light: Ink ring + mint halo outside. Dark: mint ring.
+ * The transparent outline keeps a visible ring in Windows forced-colors mode.
+ */
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--border-focus-ring),
+    0 0 0 5px var(--focus-halo);
+}
+
+/*
+ * Reduced motion is handled per component (guide: no slide/scale/shimmer, a 120 ms fade
+ * or the end state; spinners keep turning), so there is no global override here.
+ */

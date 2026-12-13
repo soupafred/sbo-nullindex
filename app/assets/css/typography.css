@@ -1,0 +1,102 @@
+/*
+ * Typography tokens — Something design system v0.1 (Draft).
+ *
+ * Each Figma text style `group/name` becomes:
+ *   --type-group-name            font shorthand (weight size/line-height family)
+ *   --type-group-name-tracking   letter-spacing (only where non-zero)
+ *   .type-group-name             utility class applying both
+ *
+ * English and Khmer share one token: the stack is "Inter", "Kantumruy Pro", so Khmer
+ * glyphs fall back to Kantumruy Pro at the same size and line height. Khmer never gets
+ * letter-spacing or uppercase (see :lang(km) below).
+ */
+
+:root {
+  --font-sans: "Inter", "Kantumruy Pro", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  /* Headings · 600 */
+  --type-heading-2xl: 600 40px/52px var(--font-sans);
+  --type-heading-2xl-tracking: -0.02em;
+  --type-heading-xl: 600 32px/42px var(--font-sans);
+  --type-heading-xl-tracking: -0.015em;
+  --type-heading-lg: 600 24px/32px var(--font-sans);
+  --type-heading-lg-tracking: -0.01em;
+  --type-heading-md: 600 20px/28px var(--font-sans);
+  --type-heading-md-tracking: -0.005em;
+  --type-heading-sm: 600 16px/24px var(--font-sans);
+
+  /* Body · 400 (body/md is the default) */
+  --type-body-lg: 400 16px/26px var(--font-sans);
+  --type-body-md: 400 14px/22px var(--font-sans);
+  --type-body-sm: 400 13px/20px var(--font-sans);
+  --type-body-xs: 400 12px/18px var(--font-sans);
+
+  /* Labels · 500, strong 600 */
+  --type-label-lg: 500 14px/20px var(--font-sans);
+  --type-label-lg-strong: 600 14px/20px var(--font-sans);
+  --type-label-md: 500 13px/18px var(--font-sans);
+  --type-label-md-strong: 600 13px/18px var(--font-sans);
+  --type-label-sm: 500 12px/16px var(--font-sans);
+
+  /* Mono · codes, IDs, timestamps, key stats, small uppercase labels. Never Khmer. */
+  --type-mono-label: 500 12px/16px var(--font-mono);
+  --type-mono-label-tracking: 0.08em;
+  --type-mono-code: 400 13px/20px var(--font-mono);
+  --type-mono-code-sm: 400 12px/16px var(--font-mono);
+  --type-mono-stat-lg: 500 32px/40px var(--font-mono);
+  --type-mono-stat-lg-tracking: -0.02em;
+  --type-mono-stat-md: 500 20px/28px var(--font-mono);
+  --type-mono-stat-md-tracking: -0.01em;
+  --type-mono-stat-sm: 500 16px/24px var(--font-mono);
+}
+
+/* Khmer: 0% tracking on every style. */
+:lang(km) {
+  --type-heading-2xl-tracking: 0;
+  --type-heading-xl-tracking: 0;
+  --type-heading-lg-tracking: 0;
+  --type-heading-md-tracking: 0;
+  --type-mono-label-tracking: 0;
+  --type-mono-stat-lg-tracking: 0;
+  --type-mono-stat-md-tracking: 0;
+}
+
+/* ------------------------------------------------------------- Utilities */
+.type-heading-2xl { font: var(--type-heading-2xl); letter-spacing: var(--type-heading-2xl-tracking); }
+.type-heading-xl { font: var(--type-heading-xl); letter-spacing: var(--type-heading-xl-tracking); }
+.type-heading-lg { font: var(--type-heading-lg); letter-spacing: var(--type-heading-lg-tracking); }
+.type-heading-md { font: var(--type-heading-md); letter-spacing: var(--type-heading-md-tracking); }
+.type-heading-sm { font: var(--type-heading-sm); }
+
+.type-body-lg { font: var(--type-body-lg); }
+.type-body-md { font: var(--type-body-md); }
+.type-body-sm { font: var(--type-body-sm); }
+.type-body-xs { font: var(--type-body-xs); }
+
+.type-label-lg { font: var(--type-label-lg); }
+.type-label-lg-strong { font: var(--type-label-lg-strong); }
+.type-label-md { font: var(--type-label-md); }
+.type-label-md-strong { font: var(--type-label-md-strong); }
+.type-label-sm { font: var(--type-label-sm); }
+
+.type-mono-label {
+  font: var(--type-mono-label);
+  letter-spacing: var(--type-mono-label-tracking);
+  text-transform: uppercase;
+}
+
+.type-mono-code { font: var(--type-mono-code); }
+.type-mono-code-sm { font: var(--type-mono-code-sm); }
+.type-mono-stat-lg { font: var(--type-mono-stat-lg); letter-spacing: var(--type-mono-stat-lg-tracking); }
+.type-mono-stat-md { font: var(--type-mono-stat-md); letter-spacing: var(--type-mono-stat-md-tracking); }
+.type-mono-stat-sm { font: var(--type-mono-stat-sm); }
+
+/* Khmer: DM Mono eyebrow labels switch to km/label/sm, no uppercase. */
+.type-mono-label:lang(km) {
+  font: var(--type-label-sm);
+  text-transform: none;
+}
+
+/* Tabular numbers for tables and stats (DM Mono is tabular already). */
+.tabular-nums { font-variant-numeric: tabular-nums; }

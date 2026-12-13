@@ -5,6 +5,15 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon/module', '@nuxt/image', '@nuxt/test-utils/module', '@nuxt/devtools', '@pinia/nuxt'],
   devtools: { enabled: true },
 
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+    },
+  },
+
+  // Design tokens, typography and base styles (Style Guide v0.1).
+  css: ['~/assets/css/main.css'],
+
   runtimeConfig: {
     public: {
       // Where the app sends API requests. Override at runtime with NUXT_PUBLIC_API_BASE
@@ -20,5 +29,15 @@ export default defineNuxtConfig({
     nitro: {
       scanDirs: [fileURLToPath(new URL('./server/mock', import.meta.url))],
     },
+  },
+
+  // Self-hosted at build time from Google Fonts. Kantumruy Pro only carries the Khmer
+  // subset, so browsers download it only when Khmer text is on the page.
+  fonts: {
+    families: [
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+      { name: 'DM Mono', provider: 'google', weights: [400, 500], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+      { name: 'Kantumruy Pro', provider: 'google', global: true, weights: [400, 500, 600], styles: ['normal'], subsets: ['khmer'] },
+    ],
   },
 })

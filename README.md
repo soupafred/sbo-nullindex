@@ -11,7 +11,21 @@
 | Current | Event & Ticket operations, Coupon management (Coupon may come first) |
 | Next | More modules (TBD) |
 
-System specification, code architecture, and the UI design system will be defined as the project progresses.
+Languages: English and Khmer. Themes: light and dark.
+
+## Design system
+
+The UI follows the **Something design system** Style Guide in Figma (v0.1, draft). Its variables are implemented as CSS custom properties in `app/assets/css/`:
+
+| File | Contents |
+|---|---|
+| `tokens.css` | Color primitives and semantic tokens (light and dark via `light-dark()`), spacing, radius, fixed sizes, elevation, motion |
+| `typography.css` | Text styles as `--type-*` font shorthands and `.type-*` classes (Inter, DM Mono, Kantumruy Pro for Khmer) |
+| `base.css` | Body defaults and the keyboard focus ring |
+
+Figma token names map directly: `bg/raised` → `var(--bg-raised)`, `space/16` → `var(--space-16)`, `heading/lg` → `var(--type-heading-lg)`. Components use semantic tokens only, never raw hex values or the primitive ramps.
+
+The theme follows the system setting by default; set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
 
 ## Tech stack
 

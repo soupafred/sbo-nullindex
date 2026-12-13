@@ -1,0 +1,4 @@
+/* Global styles entry — order matters: tokens, then type, then base element styles. */
+@import "./tokens.css";
+@import "./typography.css";
+@import "./base.css";
