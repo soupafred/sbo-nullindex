@@ -1,5 +1,6 @@
 <script setup lang="ts">
-useHead({ title: 'Dashboard · Something' })
+const { t } = useI18n()
+useHead({ title: () => t('nav.dashboard') })
 
 const route = useRoute()
 const companyId = computed(() => route.params.companyId as string)
@@ -17,14 +18,14 @@ const visibleModules = computed(() =>
 
 <template>
   <section>
-    <h1>Dashboard</h1>
+    <h1>{{ t('nav.dashboard') }}</h1>
 
-    <nav aria-label="Dashboard module filter">
+    <nav :aria-label="t('dashboard.filterLabel')">
       <NuxtLink
         :to="{ query: {} }"
         :aria-current="selected === null ? 'page' : undefined"
       >
-        All
+        {{ t('dashboard.all') }}
       </NuxtLink>
       <NuxtLink
         v-for="m in COMPANY_MODULES"
@@ -32,7 +33,7 @@ const visibleModules = computed(() =>
         :to="{ query: { module: m.key } }"
         :aria-current="selected === m.key ? 'page' : undefined"
       >
-        {{ m.label }}
+        {{ t(`nav.${m.key}`) }}
       </NuxtLink>
     </nav>
 
@@ -42,11 +43,15 @@ const visibleModules = computed(() =>
       :aria-labelledby="`summary-${m.key}`"
     >
       <h2 :id="`summary-${m.key}`">
-        {{ m.label }}
+        <Icon
+          :name="m.icon"
+          size="24"
+        />
+        {{ t(`nav.${m.key}`) }}
       </h2>
       <!-- Summary content pending spec and API. -->
       <NuxtLink :to="`/${companyId}/${m.key}`">
-        Open {{ m.label }}
+        {{ t('dashboard.open', { module: t(`nav.${m.key}`) }) }}
       </NuxtLink>
     </section>
   </section>

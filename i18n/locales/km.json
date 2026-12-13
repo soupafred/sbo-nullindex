@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "Something",
+    "tagline": "ប្រព័ន្ធគ្រប់គ្រងព្រឹត្តិការណ៍ និងសំបុត្រ ពី nullindex។"
+  },
+  "nav": {
+    "main": "ម៉ឺនុយមេ",
+    "dashboard": "ផ្ទាំងគ្រប់គ្រង",
+    "ticket": "សំបុត្រ",
+    "coupon": "គូប៉ុង"
+  },
+  "dashboard": {
+    "filterLabel": "ត្រងតាមម៉ូឌុល",
+    "all": "ទាំងអស់",
+    "open": "បើក{module}"
+  },
+  "preferences": {
+    "language": "ភាសា",
+    "theme": "រូបរាង",
+    "themeSystem": "តាមប្រព័ន្ធ",
+    "themeLight": "ភ្លឺ",
+    "themeDark": "ងងឹត"
+  }
+}

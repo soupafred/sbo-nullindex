@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const route = useRoute()
 // Company-scoped links only exist once a company is in the URL.
 const companyId = computed(() => route.params.companyId as string | undefined)
@@ -7,23 +8,32 @@ const companyId = computed(() => route.params.companyId as string | undefined)
 <template>
   <div>
     <header>
-      <nav>
+      <nav :aria-label="t('nav.main')">
         <NuxtLink to="/">
-          Something
+          {{ t('app.name') }}
         </NuxtLink>
         <template v-if="companyId">
           <NuxtLink :to="`/${companyId}`">
-            Dashboard
+            <Icon
+              :name="ICONS.overview"
+              size="20"
+            />
+            {{ t('nav.dashboard') }}
           </NuxtLink>
           <NuxtLink
             v-for="m in COMPANY_MODULES"
             :key="m.key"
             :to="`/${companyId}/${m.key}`"
           >
-            {{ m.label }}
+            <Icon
+              :name="m.icon"
+              size="20"
+            />
+            {{ t(`nav.${m.key}`) }}
           </NuxtLink>
         </template>
       </nav>
+      <PreferenceControls />
     </header>
     <main>
       <slot />

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-useHead({ title: 'Tickets · Something' })
+const { t } = useI18n()
+useHead({ title: () => t('nav.ticket') })
 </script>
 
 <template>
   <section>
-    <h1>Tickets</h1>
+    <h1>{{ t('nav.ticket') }}</h1>
   </section>
 </template>

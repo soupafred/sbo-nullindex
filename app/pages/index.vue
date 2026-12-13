@@ -1,10 +1,11 @@
 <script setup lang="ts">
-useHead({ title: 'Something' })
+const { t } = useI18n()
+useHead({ title: '' })
 </script>
 
 <template>
   <section>
-    <h1>Something</h1>
-    <p>Event &amp; ticket back office by nullindex.</p>
+    <h1>{{ t('app.name') }}</h1>
+    <p>{{ t('app.tagline') }}</p>
   </section>
 </template>

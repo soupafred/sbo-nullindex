@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "Something",
+    "tagline": "Event and ticket back office by nullindex."
+  },
+  "nav": {
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "ticket": "Tickets",
+    "coupon": "Coupons"
+  },
+  "dashboard": {
+    "filterLabel": "Filter by module",
+    "all": "All",
+    "open": "Open {module}"
+  },
+  "preferences": {
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  }
+}
