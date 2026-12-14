@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "Something",
+    "tagline": "Every event starts with Something.",
+    "subline": "Plan, manage and deliver, all in one place."
+  },
+  "nav": {
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "ticket": "Tickets",
+    "coupon": "Coupons"
+  },
+  "dashboard": {
+    "filterLabel": "Filter By Module",
+    "all": "All",
+    "open": "Open {module}"
+  },
+  "preferences": {
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  }
+}

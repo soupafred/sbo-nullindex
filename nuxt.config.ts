@@ -2,14 +2,8 @@ import { fileURLToPath } from 'node:url'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon/module', '@nuxt/image', '@nuxt/test-utils/module', '@nuxt/devtools', '@pinia/nuxt'],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon/module', '@nuxt/image', '@nuxt/test-utils/module', '@nuxt/devtools', '@pinia/nuxt', '@nuxtjs/i18n'],
   devtools: { enabled: true },
-
-  app: {
-    head: {
-      htmlAttrs: { lang: 'en' },
-    },
-  },
 
   // Design tokens, typography and base styles (Style Guide v0.1).
   css: ['~/assets/css/main.css'],
@@ -39,5 +33,31 @@ export default defineNuxtConfig({
       { name: 'DM Mono', provider: 'google', weights: [400, 500], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
       { name: 'Kantumruy Pro', provider: 'google', global: true, weights: [400, 500, 600], styles: ['normal'], subsets: ['khmer'] },
     ],
+  },
+
+  // English and Khmer. The language is a preference (cookie), not part of the URL:
+  // first visit follows the browser language, falling back to English.
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', language: 'en', name: 'English', file: 'en.json' },
+      { code: 'km', language: 'km', name: 'ខ្មែរ', file: 'km.json' },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'locale',
+      fallbackLocale: 'en',
+    },
+  },
+
+  // Lucide (product UI) and Pixelarticons (retro accents), installed locally.
+  // Icons named in app code (incl. utils/icons.ts) are bundled into the client,
+  // so nothing is fetched at runtime.
+  icon: {
+    serverBundle: { collections: ['lucide', 'pixelarticons'] },
+    clientBundle: {
+      scan: { globInclude: ['app/**/*.{vue,ts}'] },
+    },
   },
 })

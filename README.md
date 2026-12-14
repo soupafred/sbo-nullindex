@@ -25,13 +25,23 @@ The UI follows the **Something design system** Style Guide in Figma (v0.1, draft
 
 Figma token names map directly: `bg/raised` → `var(--bg-raised)`, `space/16` → `var(--space-16)`, `heading/lg` → `var(--type-heading-lg)`. Components use semantic tokens only, never raw hex values or the primitive ramps.
 
-The theme follows the system setting by default; set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
+The theme follows the system setting by default. A person can choose Light or Dark; the choice is kept in a `theme` cookie and rendered on the server as `data-theme` on `<html>`.
+
+**Icons:** Lucide for product UI, Pixelarticons for retro accents only. Use the concept map in `app/utils/icons.ts` (`<Icon :name="ICONS.coupons" size="20" />`) so each concept always gets the same icon.
+
+## Language and formatting
+
+- English and Khmer via `@nuxtjs/i18n`. The language is a preference, not part of the URL: the first visit follows the browser language, then the `locale` cookie. Messages live in `i18n/locales/en.json` and `km.json`.
+- Numbers use Latin digits in both languages. Number fields accept Latin digits only; free text keeps what was typed.
+- Display every number, amount and date through `useFormat()` (`app/utils/format.ts`), which follows the Style Guide: `1,284`, `12.4K`, `+8.2%`, `$1,240.00`, `5,000,000៛`, `13 Dec 2026, 19:30`, `13–15 Dec 2026`, `5 min ago`. Dates follow the company's settings (`useFormatSettings()`): a date format (`13 Dec 2026`, `Dec 13, 2026`, `13/12/2026` or `2026-12-13`), short or long month names (`Dec` / `December`) and a time zone (default `Asia/Phnom_Penh`), so a company's reports read the same for all its operators.
+- The API returns raw numbers and ISO 8601 dates, never pre-formatted strings.
 
 ## Tech stack
 
 - [Nuxt 4](https://nuxt.com) (source in `app/`), Vue 3, TypeScript
 - Pinia (state), Reka UI (headless components)
-- `@nuxt/fonts`, `@nuxt/icon`, `@nuxt/image`
+- `@nuxtjs/i18n` (English, Khmer)
+- `@nuxt/fonts`, `@nuxt/icon` (Lucide, Pixelarticons), `@nuxt/image`
 - ESLint via `@nuxt/eslint`
 - Vitest + Playwright via `@nuxt/test-utils`
 - pnpm
