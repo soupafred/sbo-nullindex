@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Something",
-    "tagline": "ប្រព័ន្ធគ្រប់គ្រងព្រឹត្តិការណ៍ និងសំបុត្រ ពី nullindex។"
+    "tagline": "គ្រប់ព្រឹត្តិការណ៍ ចាប់ផ្ដើមពី Something។",
+    "subline": "រៀបចំ គ្រប់គ្រង និងសម្រេច ក្នុងកន្លែងតែមួយ។"
   },
   "nav": {
     "main": "ម៉ឺនុយមេ",
@@ -17,7 +18,7 @@
   "preferences": {
     "language": "ភាសា",
     "theme": "រូបរាង",
-    "themeSystem": "តាមប្រព័ន្ធ",
+    "themeSystem": "តាមឧបករណ៍",
     "themeLight": "ភ្លឺ",
     "themeDark": "ងងឹត"
   }

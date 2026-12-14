@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Something",
-    "tagline": "Event and ticket back office by nullindex."
+    "tagline": "Every event starts with Something.",
+    "subline": "Plan, manage and deliver, all in one place."
   },
   "nav": {
     "main": "Main",
@@ -10,7 +11,7 @@
     "coupon": "Coupons"
   },
   "dashboard": {
-    "filterLabel": "Filter by module",
+    "filterLabel": "Filter By Module",
     "all": "All",
     "open": "Open {module}"
   },
