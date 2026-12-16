@@ -31,6 +31,8 @@ export default defineNuxtConfig({
     families: [
       { name: 'Inter', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
       { name: 'DM Mono', provider: 'google', weights: [400, 500], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+      // Google sign-in button label only.
+      { name: 'Google Sans Flex', provider: 'google', weights: [500], styles: ['normal'], subsets: ['latin'] },
       { name: 'Kantumruy Pro', provider: 'google', global: true, weights: [400, 500, 600], styles: ['normal'], subsets: ['khmer'] },
     ],
   },

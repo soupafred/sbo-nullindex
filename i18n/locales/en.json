@@ -21,5 +21,72 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark"
+  },
+  "service": {
+    "ticket": "Ticket",
+    "coupon": "Coupon"
+  },
+  "role": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "manager": "Manager",
+    "viewer": "Viewer"
+  },
+  "auth": {
+    "google": "Continue with Google",
+    "googleAccount": "Google Account",
+    "terms": "By continuing, you agree to the {terms} and {privacy}.",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "checkAgain": "Check Again",
+    "signOut": "Sign Out",
+    "start": {
+      "title": "Get Started",
+      "text": "Sign in or create your account with Google."
+    },
+    "signingIn": {
+      "title": "Signing You In",
+      "text": "Taking you back from Google. This only takes a moment."
+    },
+    "cancelled": {
+      "title": "Sign-In Cancelled",
+      "text": "You closed Google before it finished. Sign in again when you’re ready."
+    },
+    "failed": {
+      "title": "Couldn’t Sign You In",
+      "text": "Something went wrong while connecting to Google. Please try again in a moment.",
+      "code": "Error Code",
+      "retry": "Try Again",
+      "hint": "If this keeps happening, send this code to your company admin."
+    },
+    "pending": {
+      "title": "Your Account Is Almost Ready",
+      "text": "We’ve created your account. You can start using Something once your subscription is active.",
+      "badge": "Pending",
+      "note": "We’ll email you at this address when your account is switched on."
+    },
+    "noCompany": {
+      "title": "No Company Yet",
+      "text": "Your account is active, but you haven’t been added to a company yet. Ask a company owner to add this email as a member.",
+      "badge": "Active"
+    },
+    "inactive": {
+      "title": "Account Inactive",
+      "text": "This account’s subscription has ended or is paused, so Something isn’t available right now. Renew the subscription or contact the account owner to switch it back on.",
+      "badge": "Inactive"
+    },
+    "companies": {
+      "title": "Choose Your Company",
+      "text": "You have access to {count} company. You can switch any time from the sidebar. | You have access to {count} companies. You can switch any time from the sidebar.",
+      "signedInAs": "Signed in as {email}"
+    },
+    "signedOut": {
+      "title": "You’re Signed Out",
+      "text": "You’ve signed out of Something on this device. See you next time."
+    },
+    "expired": {
+      "title": "Session Expired",
+      "text": "For your security, we signed you out after a period of inactivity. Sign in again to pick up where you left off."
+    }
   }
 }

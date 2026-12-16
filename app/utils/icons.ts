@@ -36,7 +36,8 @@ export const ICONS = {
   pause: 'lucide:pause',
   play: 'lucide:play',
   export: 'lucide:upload',
-  import: 'lucide:download',
+  import: 'lucide:import',
+  download: 'lucide:download',
   filter: 'lucide:list-filter',
   sort: 'lucide:arrow-up-down',
   search: 'lucide:search',
@@ -80,17 +81,20 @@ export const ICONS = {
 
   // Retro accents (pixelarticons) — empty states and Live only
   retroEmptyInbox: 'pixelarticons:inbox',
-  retroNoResults: 'pixelarticons:folder',
+  retroNoResults: 'pixelarticons:search',
+  retroEmptyFolder: 'pixelarticons:folder',
+  retroNoEvents: 'pixelarticons:calendar',
+  retroNoAttendees: 'pixelarticons:users',
   retroNoCoupons: 'pixelarticons:gift',
   retroLive: 'pixelarticons:radio',
   retroSignal: 'pixelarticons:signal',
   retroZap: 'pixelarticons:zap',
   retroSparkle: 'pixelarticons:sparkle',
   retroLoading: 'pixelarticons:hourglass',
-  retroAlert: 'pixelarticons:alert',
-  retroWarning: 'pixelarticons:warning-diamond',
+  retroAlert: 'pixelarticons:warning-diamond',
   retroStar: 'pixelarticons:star',
   retroTrophy: 'pixelarticons:trophy',
+  retroLock: 'pixelarticons:lock',
   retroAllClear: 'pixelarticons:check-double',
 } as const
 

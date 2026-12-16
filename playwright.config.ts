@@ -7,7 +7,8 @@ export default defineConfig<ConfigOptions>({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Each worker builds the app into the same .nuxt folder, so parallel workers can break each other.
+  workers: 1,
   reporter: 'html',
   use: {
     trace: 'on-first-retry',
