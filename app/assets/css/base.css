@@ -25,15 +25,11 @@ body {
  */
 
 /*
- * Focus ring: 2px border/focus-ring on every interactive element, keyboard focus only.
- * Light: Ink ring + mint halo outside. Dark: mint ring.
- * The transparent outline keeps a visible ring in Windows forced-colors mode.
+ * Focus ring: 2px, 2px away from the element, keyboard focus only. Ink in light, mint in dark.
  */
 :focus-visible {
-  outline: 2px solid transparent;
-  box-shadow:
-    0 0 0 2px var(--border-focus-ring),
-    0 0 0 5px var(--focus-halo);
+  outline: 2px solid var(--border-focus-ring);
+  outline-offset: 2px;
 }
 
 /*

@@ -1,6 +1,11 @@
 <script setup lang="ts">
-// Style Guide › Spinner. Keeps turning with reduced motion, as the guide asks.
+// Style Guide › Spinner, in the color of the text around it. Keeps turning with reduced motion, as the guide asks.
 const { size = 24 } = defineProps<{ size?: 16 | 20 | 24 }>()
+
+// Figma draws 2, 2.2 and 2.4 thick, so the small one stays visible.
+const stroke = computed(() => 1.2 + size * 0.05)
+const center = computed(() => size / 2)
+const radius = computed(() => (size - stroke.value) / 2)
 </script>
 
 <template>
@@ -8,23 +13,23 @@ const { size = 24 } = defineProps<{ size?: 16 | 20 | 24 }>()
     class="spinner"
     :width="size"
     :height="size"
-    viewBox="0 0 24 24"
+    :viewBox="`0 0 ${size} ${size}`"
     fill="none"
     stroke="currentColor"
-    stroke-width="2.4"
+    :stroke-width="stroke"
     aria-hidden="true"
   >
     <circle
-      cx="12"
-      cy="12"
-      r="10.8"
+      :cx="center"
+      :cy="center"
+      :r="radius"
       opacity="0.2"
     />
-    <path d="M12 1.2A10.8 10.8 0 0 1 22.8 12" />
+    <path :d="`M${center} ${stroke / 2}A${radius} ${radius} 0 0 1 ${size - stroke / 2} ${center}`" />
   </svg>
 </template>
 
 <style scoped>
-.spinner { flex: none; color: var(--text-primary); animation: spin 800ms linear infinite; }
+.spinner { flex: none; animation: spin 800ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 </style>

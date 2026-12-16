@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// Style Guide › Avatar: a person is a circle, a company a rounded square. Initials only.
-defineProps<{ name: string, kind: 'person' | 'company' }>()
+// Figma › Components › Avatar. A person is a circle, a company a rounded square. Initials only.
+const { size = 32 } = defineProps<{ name: string, kind: 'person' | 'company', size?: 24 | 32 | 40 }>()
 </script>
 
 <template>
   <span
-    :class="['avatar', kind]"
+    :class="['avatar', kind, `size-${size}`]"
     aria-hidden="true"
   >{{ initials(name) }}</span>
 </template>
@@ -16,10 +16,11 @@ defineProps<{ name: string, kind: 'person' | 'company' }>()
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--space-32);
-  height: var(--space-32);
-  font: var(--type-label-md-strong);
+  border-radius: var(--radius-md);
 }
-.person { border-radius: var(--radius-full); background: var(--accent-subtle); color: var(--text-primary); }
-.company { border-radius: var(--radius-md); background: var(--bg-inverse); color: var(--text-inverse); }
+.size-24 { width: var(--space-24); height: var(--space-24); border-radius: var(--radius-sm); font: var(--type-label-sm); }
+.size-32 { width: var(--space-32); height: var(--space-32); font: var(--type-label-md-strong); }
+.size-40 { width: var(--space-40); height: var(--space-40); font: var(--type-label-lg-strong); }
+.person { border-radius: var(--radius-full); background: var(--action-secondary); color: var(--text-primary); }
+.company { background: var(--bg-inverse); color: var(--text-inverse); }
 </style>
