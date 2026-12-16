@@ -1,12 +1,13 @@
 /*
- * Design tokens — Something design system v0.1 (Draft).
- * Source: Figma "Draft" › Style Guide. Figma `group/name` → `--group-name`.
+ * Design tokens — Something design system v0.1.
+ * Source: Figma "Design Official" › Style Guide. Figma `group/name` → `--group-name`.
  *
  * Components use SEMANTIC tokens only (bg, text, border, action, accent, status, chart,
  * space, radius, size, elevation, motion). Primitive ramps exist to build them.
  *
  * Theme: semantic colors are `light-dark(<light>, <dark>)`, resolved by `color-scheme`.
- * Default follows the system; `<html data-theme="light|dark">` forces one.
+ * Default follows the system; `<html data-theme="light|dark">` forces one. `data-theme` on any
+ * other element forces a mode for that area only (e.g. the always-dark auth brand panel).
  */
 
 /* ---------------------------------------------------------------- Theme */
@@ -14,11 +15,11 @@
   color-scheme: light dark;
 }
 
-:root[data-theme="light"] {
+[data-theme="light"] {
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -27,6 +28,7 @@
   --neutral-0: #ffffff;
   --neutral-25: #f5f7f7;
   --neutral-50: #f4f6f6;
+  --neutral-75: #f2f4f4;
   --neutral-100: #ebeeee;
   --neutral-150: #e2e6e6;
   --neutral-175: #d9dede;
@@ -105,10 +107,12 @@
 }
 
 /* ------------------------------------------- Semantic color · light-dark */
-:root {
+/* Declared again on [data-theme] so the compiled light-dark() fallback resolves there too. */
+:root,
+[data-theme] {
   /* Background — default = raised in both modes; surface sits between canvas and raised */
   --bg-default: light-dark(var(--neutral-0), var(--neutral-850));
-  --bg-canvas: light-dark(#f2f4f4, var(--neutral-900));
+  --bg-canvas: light-dark(var(--neutral-75), var(--neutral-900));
   --bg-raised: light-dark(var(--neutral-0), var(--neutral-850));
   --bg-surface: light-dark(var(--neutral-50), var(--neutral-875));
   --bg-inverse: light-dark(var(--neutral-950), var(--neutral-25));
@@ -172,6 +176,11 @@
   --status-info-border: light-dark(#4277f14d, #7aa2ff4d);
   --status-info-on: light-dark(var(--neutral-0), var(--neutral-950));
   --status-info-solid: light-dark(var(--blue-700), var(--blue-400));
+
+  /* Brand · Google sign-in button. Fixed by Google branding rules. */
+  --brand-google-fill: light-dark(#ffffff, #131314);
+  --brand-google-border: light-dark(#747775, #8e918f);
+  --brand-google-text: light-dark(#1f1f1f, #e3e3e3);
 
   /* Focus halo outside the ring: mint 45% in light; none in dark (ring is mint) */
   --focus-halo: light-dark(#2ee6b873, transparent);
