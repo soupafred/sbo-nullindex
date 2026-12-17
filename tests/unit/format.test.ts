@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { DateSettings } from '../../app/utils/format'
 import {
   DEFAULT_FORMAT_SETTINGS,
@@ -198,5 +198,18 @@ describe('relative time', () => {
     expect(formatRelativeTime('2026-12-10T12:30:00Z', en, now)).toBe('10 Dec 2026, 19:30')
     expect(formatRelativeTime('2026-12-14T12:30:00Z', en, now)).toBe('14 Dec 2026, 19:30')
     expect(formatRelativeTime('2026-12-10T12:30:00Z', withFormat('DD/MM/YYYY'), now)).toBe('10/12/2026, 19:30')
+  })
+})
+
+describe('Khmer without browser support', () => {
+  it('never asks Intl for Khmer, which Chrome and Edge do not have', () => {
+    const spies = [vi.spyOn(Intl, 'DateTimeFormat'), vi.spyOn(Intl, 'RelativeTimeFormat'), vi.spyOn(Intl, 'NumberFormat')]
+    const s = { ...km, timeZone: 'Asia/Tokyo' }
+    expect(formatDateTime(EVENT, s)).toContain('ធ្នូ')
+    formatRelativeTime('2026-12-13T12:25:00Z', s, '2026-12-13T12:30:00Z')
+    for (const spy of spies) {
+      for (const [locale] of spy.mock.calls) expect(String(locale)).not.toMatch(/^km/)
+      spy.mockRestore()
+    }
   })
 })

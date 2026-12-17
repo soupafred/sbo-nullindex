@@ -86,10 +86,12 @@ export function normalizeFormatSettings(value: Partial<FormatSettings> | null | 
 
 const MINUS = '−'
 
-// Intl locale per app locale for month names and times. en-US, not en-GB:
-// en-GB abbreviates September as "Sept"; the guide uses three letters. Word order is built
-// here from the company format, never taken from the locale.
-const DATE_LOCALE: Record<AppLocale, string> = { en: 'en-US', km: 'km' }
+// Khmer words live here because Chrome and Edge ship no Khmer locale data: there, Intl silently
+// answers in English, while Node (SSR, tests) answers in Khmer. Never pass 'km' to Intl.
+const KM_MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ']
+const KM_NOW = 'ឥឡូវ'
+const KM_YESTERDAY = 'ម្សិលមិញ'
+const KM_AGO = { minute: 'នាទី\u200Bមុន', hour: 'ម៉ោង\u200Bមុន' }
 
 function toDate(value: DateInput): Date {
   return value instanceof Date ? value : new Date(value)
@@ -117,35 +119,37 @@ function numberFormat(options: Intl.NumberFormatOptions): Intl.NumberFormat {
   return f
 }
 
-function dateFormat(locale: AppLocale, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-  const key = `d|${locale}|${JSON.stringify(options)}`
+// en-US, not en-GB: en-GB abbreviates September as "Sept"; the guide uses three letters. Word
+// order is built here from the company format, never taken from the locale.
+function dateFormat(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `d|${JSON.stringify(options)}`
   let f = cache.get(key) as Intl.DateTimeFormat | undefined
   if (!f) {
-    f = new Intl.DateTimeFormat(DATE_LOCALE[locale], { numberingSystem: 'latn', ...options })
+    f = new Intl.DateTimeFormat('en-US', { numberingSystem: 'latn', ...options })
     cache.set(key, f)
   }
   return f
 }
 
-function relativeFormat(locale: AppLocale): Intl.RelativeTimeFormat {
-  const key = `r|${locale}`
-  let f = cache.get(key) as Intl.RelativeTimeFormat | undefined
-  if (!f) {
-    // en "short" gives "5 min ago"; km "short" doubles the zero-width spaces, so km uses "long".
-    // en-GB here: en-US adds periods ("5 min. ago").
-    f = new Intl.RelativeTimeFormat(locale === 'en' ? 'en-GB' : 'km', {
-      numeric: 'auto',
-      style: locale === 'en' ? 'short' : 'long',
-      numberingSystem: 'latn',
-    })
-    cache.set(key, f)
+/** "5 min ago", "yesterday", "now". */
+function relative(locale: AppLocale, amount: number, unit: 'second' | 'minute' | 'hour' | 'day'): string {
+  if (locale === 'km') {
+    if (unit === 'second') return KM_NOW
+    if (unit === 'day') return KM_YESTERDAY
+    return `${amount} ${KM_AGO[unit]}`
   }
-  return f
+  // en-GB here: en-US adds periods ("5 min. ago").
+  let f = cache.get('r') as Intl.RelativeTimeFormat | undefined
+  if (!f) {
+    f = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto', style: 'short', numberingSystem: 'latn' })
+    cache.set('r', f)
+  }
+  return f.format(-amount, unit)
 }
 
 /** Zero-padded calendar parts of an instant in a time zone. */
 function dateParts(date: Date, timeZone: string) {
-  const parts = dateFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).formatToParts(date)
+  const parts = dateFormat({ year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).formatToParts(date)
   const get = (type: Intl.DateTimeFormatPartTypes) => parts.find(p => p.type === type)?.value ?? ''
   return { day: get('day'), month: get('month'), year: get('year') }
 }
@@ -206,7 +210,9 @@ interface DayParts {
 
 function partsOf(date: Date, s: DateSettings): DayParts {
   const { day, month, year } = dateParts(date, s.timeZone)
-  const monthName = dateFormat(s.locale, { month: s.monthName, timeZone: s.timeZone }).format(date)
+  const monthName = s.locale === 'km'
+    ? KM_MONTHS[Number(month) - 1]!
+    : dateFormat({ month: s.monthName, timeZone: s.timeZone }).format(date)
   return { day, month, year, monthName }
 }
 
@@ -254,7 +260,7 @@ export function formatShortDate(value: DateInput, s: DateSettings, now: DateInpu
 
 /** `19:30`, 24-hour, in the company's time zone. */
 export function formatTime(value: DateInput, s: DateSettings): string {
-  return dateFormat(s.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: s.timeZone }).format(toDate(value))
+  return dateFormat({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: s.timeZone }).format(toDate(value))
 }
 
 /** `13 Dec 2026, 19:30` (or the company's date format), 24-hour. */
@@ -302,16 +308,21 @@ export function formatRelativeTime(value: DateInput, s: DateSettings, now: DateI
   const seconds = Math.round((current.getTime() - date.getTime()) / 1000)
   if (seconds < 0 || seconds >= 48 * 3600) return formatDateTime(date, s)
 
-  const rtf = relativeFormat(s.locale)
   const dayKey = (d: Date) => Object.values(dateParts(d, s.timeZone)).join('-')
   const yesterday = new Date(current.getTime() - 24 * 3600 * 1000)
 
   let text: string
-  if (seconds < 60) text = rtf.format(0, 'second')
-  else if (seconds < 3600) text = rtf.format(-Math.floor(seconds / 60), 'minute')
-  else if (dayKey(date) === dayKey(current)) text = rtf.format(-Math.floor(seconds / 3600), 'hour')
-  else if (dayKey(date) === dayKey(yesterday)) text = `${rtf.format(-1, 'day')}, ${formatTime(date, s)}`
+  if (seconds < 60) text = relative(s.locale, 0, 'second')
+  else if (seconds < 3600) text = relative(s.locale, Math.floor(seconds / 60), 'minute')
+  else if (dayKey(date) === dayKey(current)) text = relative(s.locale, Math.floor(seconds / 3600), 'hour')
+  else if (dayKey(date) === dayKey(yesterday)) text = `${relative(s.locale, 1, 'day')}, ${formatTime(date, s)}`
   else return formatDateTime(date, s)
 
   return s.locale === 'en' ? capitalize(text) : text
+}
+
+/** `December 2026`: title of a calendar month. Always the full name, whatever the company format. */
+export function formatMonthYear(day: string, locale: AppLocale): string {
+  const p = partsOf(toDate(day), { locale, dateFormat: 'D MMM YYYY', monthName: 'long', timeZone: 'UTC' })
+  return `${p.monthName} ${p.year}`
 }
