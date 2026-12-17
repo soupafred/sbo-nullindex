@@ -69,7 +69,7 @@ a {
 }
 a:hover { background: var(--bg-surface); }
 /* The list clips its corners, so the focus ring goes inside the row. */
-a:focus-visible { box-shadow: inset 0 0 0 2px var(--border-focus-ring); }
+a:focus-visible { outline-offset: -2px; }
 .text { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .name { font: var(--type-label-lg-strong); overflow-wrap: anywhere; }
 .services { display: flex; flex-wrap: wrap; gap: var(--space-4); }
