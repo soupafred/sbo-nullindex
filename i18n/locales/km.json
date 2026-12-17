@@ -16,15 +16,15 @@
     "open": "បើក{module}"
   },
   "navigation": {
-    "breadcrumbs": "ផ្លូវរុករក",
+    "breadcrumbs": "តំណជំហាន",
     "back": "ថយក្រោយ",
-    "pagination": "ការរុករកទំព័រ",
-    "range": "កំពុងបង្ហាញ {from}–{to} នៃ {total}",
+    "pagination": "លេខរៀងទំព័រ",
+    "range": "កំពុងបង្ហាញ {from}–{to} ក្នុងចំណោម {total}",
     "previous": "មុន",
     "next": "បន្ទាប់",
     "previousPage": "ទំព័រមុន",
     "nextPage": "ទំព័របន្ទាប់",
-    "page": "ទំព័រ {page}"
+    "page": "ទំព័រទី {page}"
   },
   "preferences": {
     "language": "ភាសា",
