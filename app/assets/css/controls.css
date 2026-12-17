@@ -1,0 +1,133 @@
+/*
+ * Shared look of form controls (Figma › Components › Input, Checkbox, Radio, Switch) and floating
+ * menus (Menu, Date picker). Global because several components use them, and because menus
+ * render at the end of <body>, where scoped styles don't reach.
+ */
+
+/* ------------------------------------------------------------------ Control */
+.ui-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: var(--size-control-md);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background: var(--bg-default);
+  color: var(--text-primary);
+  font: var(--type-body-md);
+  text-align: start;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.ui-control:focus-within,
+.ui-control[data-state="open"] { border-color: var(--border-input-hover); }
+@media (hover: hover) {
+  .ui-control:hover { border-color: var(--border-input-hover); }
+}
+.ui-control.invalid { border-color: var(--status-danger-default); }
+.ui-control.disabled { border-color: var(--border-default); background: var(--bg-surface); color: var(--text-disabled); cursor: not-allowed; }
+
+/* The ring goes around the whole control, not the bare input inside it. */
+.ui-control:has(:focus-visible) { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
+.ui-control :focus-visible { outline: none; }
+
+.ui-control .iconify { flex: none; color: var(--text-secondary); }
+.ui-control .value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-control .placeholder,
+.ui-control ::placeholder { color: var(--text-secondary); opacity: 1; }
+.ui-control.disabled :is(.iconify, .placeholder),
+.ui-control.disabled ::placeholder { color: var(--text-disabled); }
+button.ui-control:enabled { cursor: pointer; }
+
+.ui-control :is(input, textarea) {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+}
+.ui-control :is(input, textarea):disabled { cursor: inherit; -webkit-text-fill-color: currentcolor; }
+.ui-control ::-webkit-search-cancel-button { display: none; }
+
+/* ------------------------------------------------- Checkbox, radio, switch */
+/* Native inputs; `::before` is the mark. The whole row (mark + label) is the target. */
+.ui-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  color: var(--text-primary);
+  font: var(--type-body-md);
+  cursor: pointer;
+}
+.ui-choice input {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  border: 1px solid var(--border-input);
+  background: var(--bg-default);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard);
+}
+.ui-choice input::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; }
+.ui-choice input:is(:checked, :indeterminate) { border-color: transparent; background: var(--action-primary) border-box; }
+.ui-choice input:is(:checked, :indeterminate)::before { background: var(--action-on-primary); }
+@media (hover: hover) {
+  .ui-choice:hover input:enabled { border-color: var(--text-secondary); }
+  .ui-choice:hover input:is(:checked, :indeterminate):enabled { border-color: transparent; background-color: var(--action-primary-hover); }
+}
+.ui-choice:has(:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.ui-choice input:disabled { border-color: var(--border-default); background: var(--action-disabled); }
+.ui-choice input:disabled:is(:checked, :indeterminate)::before { background: var(--text-disabled); }
+
+/* Without a label the mark is small, so widen what reacts to a tap. */
+.ui-choice.bare input { margin-top: 0; }
+.ui-choice.bare::after { content: ""; position: absolute; inset: -5px; }
+
+/* ------------------------------------------------------------ Floating menu */
+.ui-popup {
+  z-index: 50;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  box-shadow: var(--elevation-md);
+  color: var(--text-primary);
+  outline: none;
+  transform-origin: var(--reka-popper-transform-origin);
+}
+.ui-popup[data-state="open"] { animation: ui-popup-in var(--duration-base) var(--easing-enter); }
+.ui-popup[data-state="closed"] { animation: ui-fade-out var(--duration-fast) var(--easing-exit); }
+
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-sm);
+  font: var(--type-body-md);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+.ui-menu-item + .ui-menu-item { margin-top: var(--space-2); }
+.ui-menu-item[data-highlighted] { outline: none; background: var(--action-secondary); }
+.ui-menu-item[data-state="checked"] { font: var(--type-label-lg); }
+.ui-menu-item[data-disabled] { color: var(--text-disabled); cursor: default; }
+.ui-menu-item .label { flex: 1; min-width: 0; }
+
+@keyframes ui-popup-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes ui-fade-in { from { opacity: 0; } }
+@keyframes ui-fade-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-popup[data-state="open"] { animation: ui-fade-in var(--duration-fast) linear; }
+}

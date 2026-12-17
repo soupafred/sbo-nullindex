@@ -22,6 +22,16 @@
     "themeLight": "Light",
     "themeDark": "Dark"
   },
+  "form": {
+    "optional": "(Optional)",
+    "selectDate": "Select Date",
+    "previousMonth": "Previous Month",
+    "nextMonth": "Next Month",
+    "weekdays": "Mo Tu We Th Fr Sa Su",
+    "clear": "Clear",
+    "clearDate": "Clear Date",
+    "latinDigits": "Use the digits 0 to 9."
+  },
   "service": {
     "ticket": "Ticket",
     "coupon": "Coupon"
