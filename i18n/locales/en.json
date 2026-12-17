@@ -58,6 +58,10 @@
     "selectDates": "Select Dates",
     "clearDates": "Clear Dates"
   },
+  "bulk": {
+    "selected": "{count} selected",
+    "actions": "Bulk Actions"
+  },
   "service": {
     "ticket": "Ticket",
     "coupon": "Coupon"
