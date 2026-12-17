@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string">
-// Figma › Components › Radio. One choice out of 2 to 5 visible options; for more use UiSelect.
+// Radio (design system). One choice out of 2 to 5 visible options; for more use UiSelect.
 defineProps<{
   label: string
   options: { value: T, label: string, disabled?: boolean }[]

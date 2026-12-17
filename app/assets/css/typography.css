@@ -1,7 +1,7 @@
 /*
  * Typography tokens — Something design system v0.1 (Draft).
  *
- * Each Figma text style `group/name` becomes:
+ * Each Style Guide text style `group/name` becomes:
  *   --type-group-name            font shorthand (weight size/line-height family)
  *   --type-group-name-tracking   letter-spacing (only where non-zero)
  *   .type-group-name             utility class applying both

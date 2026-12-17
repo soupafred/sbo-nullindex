@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Style Guide › Inline alert. Only Info is drawn in an approved screen so far.
+// Inline alert (Style Guide). Only the Info kind is built so far.
 defineProps<{ title: string, text: string }>()
 </script>
 

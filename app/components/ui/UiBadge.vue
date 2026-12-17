@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Badge. Labels are one or two words. Soft for every status in tables and
+// Badge (design system). Labels are one or two words. Soft for every status in tables and
 // lists; solid for at most one status per view. Live is always solid.
 defineProps<{ kind: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'live', solid?: boolean }>()
 </script>

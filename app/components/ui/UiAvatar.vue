@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Avatar. A person is a circle, a company a rounded square. Initials only.
+// Avatar (design system). A person is a circle, a company a rounded square. Initials only.
 const { size = 32 } = defineProps<{ name: string, kind: 'person' | 'company', size?: 24 | 32 | 40 }>()
 </script>
 

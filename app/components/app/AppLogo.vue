@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Horizontal lockup from the Style Guide (Logo/Horizontal), paths exported from Figma unchanged.
+// Horizontal lockup from the Style Guide (Logo/Horizontal), paths exported unchanged.
 // Ink and paper swap with the color mode, like the Light and Dark masters.
 // Min height 24px; keep clear space of 1x (≈40% of the symbol height) around it.
 defineProps<{ height?: number }>()

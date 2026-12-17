@@ -2,7 +2,7 @@
 // Style Guide › Spinner, in the color of the text around it. Keeps turning with reduced motion, as the guide asks.
 const { size = 24 } = defineProps<{ size?: 16 | 20 | 24 }>()
 
-// Figma draws 2, 2.2 and 2.4 thick, so the small one stays visible.
+// 2, 2.2 and 2.4 thick at 16, 20 and 24, so the small one stays visible.
 const stroke = computed(() => 1.2 + size * 0.05)
 const center = computed(() => size / 2)
 const radius = computed(() => (size - stroke.value) / 2)

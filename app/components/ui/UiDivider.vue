@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Divider. Inside menus and cards, or between toolbar groups (vertical).
+// Divider (design system). Inside menus and cards, or between toolbar groups (vertical).
 // Prefer spacing, and never put one on a card's border.
 const { orientation = 'horizontal' } = defineProps<{ orientation?: 'horizontal' | 'vertical' }>()
 </script>
