@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Pages › Auth: split card (brand panel + content) with the language switch below.
+// Auth screens: split card (brand panel + content) with the language switch below.
 // Mobile-first: one column by default, side by side from tablet (768, our smallest supported
 // screen), and the full 880 card from 1024 up.
 const { t } = useI18n()

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Figma › Pages › Auth 01–04, 09, 10. The state is in the URL (?status=…), because people
-// arrive in most of them by redirect. Anything unknown shows the plain sign-in.
+// Auth: sign in, signing in, cancelled, failed, signed out and session expired. The state is
+// in the URL (?status=…), because people arrive in most of them by redirect. Anything unknown
+// shows the plain sign-in.
 definePageMeta({ layout: 'auth' })
 
 const STATUSES = ['signing-in', 'cancelled', 'failed', 'signed-out', 'expired'] as const

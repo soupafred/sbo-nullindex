@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineOptions({ inheritAttrs: false })
 
-// Figma › Components › Button, Content = Icon only. For well-known actions (search, more,
+// Icon-only button (design system). For well-known actions (search, more,
 // close, notifications). The label is the accessible name and the tooltip.
 const { variant = 'ghost', size = 'default', dot = false } = defineProps<{
   icon: string

@@ -4,11 +4,11 @@ import { parseDate, today as todayIn } from '@internationalized/date'
 import { CalendarCell, CalendarCellTrigger, CalendarGrid, CalendarGridBody, CalendarGridHead, CalendarGridRow, CalendarHeadCell, CalendarHeader, CalendarNext, CalendarPrev, CalendarRoot, PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 
 /*
- * Figma › Components › Input, Type = Date, with the Date picker, Kind = Single (drawn, approval
- * pending). The model is a calendar day, "2026-12-14", without time or zone. It is shown in the
- * company's date format, and "today" is today in the company's time zone.
+ * Date input with the single Date picker (design system). The model is a calendar day,
+ * "2026-12-14", without time or zone. It is shown in the company's date format, and "today"
+ * is today in the company's time zone.
  * In an optional UiFormField the value can be cleared: × in the field once set, and Clear in
- * the picker footer (design team, 17 Dec 2026). Required dates have neither.
+ * the picker footer. Required dates have neither.
  */
 defineOptions({ inheritAttrs: false })
 

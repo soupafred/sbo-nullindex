@@ -1,5 +1,5 @@
 /*
- * Shared look of form controls (Figma › Components › Input, Checkbox, Radio, Switch) and floating
+ * Shared look of form controls (Input, Checkbox, Radio, Switch) and floating
  * menus (Menu, Date picker). Global because several components use them, and because menus
  * render at the end of <body>, where scoped styles don't reach.
  */

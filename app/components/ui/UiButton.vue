@@ -2,7 +2,7 @@
 import { NuxtLink } from '#components'
 
 /*
- * Figma › Components › Button (v1.0). Usage rules:
+ * Button (design system). Usage rules:
  * - One primary per view. Secondary supports it, outline in toolbars and on cards, ghost for
  *   Cancel, row actions and top bar icons, danger only for destructive actions (confirm first).
  * - Labels are verb-first in Start Case: "Create Event", never "OK" or "Submit".

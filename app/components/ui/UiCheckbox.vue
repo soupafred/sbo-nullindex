@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Figma › Components › Checkbox. For independent options in forms with a Save, and for
+ * Checkbox (design system). For independent options in forms with a Save, and for
  * selecting rows. Short, positive labels. For settings that apply at once use UiSwitch.
  * Other attributes (disabled, name, …) go to the <input>.
  */

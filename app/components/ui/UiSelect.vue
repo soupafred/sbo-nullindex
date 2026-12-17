@@ -2,7 +2,7 @@
 import { SelectContent, SelectItem, SelectItemIndicator, SelectItemText, SelectPortal, SelectRoot, SelectTrigger, SelectViewport } from 'reka-ui'
 
 /*
- * Figma › Components › Input, Type = Select, with the Select menu (drawn, approval pending).
+ * Select with the Select menu (design system).
  * For up to 10 options. Longer lists need the Combobox (not built yet); 2 to 5 options that
  * should stay visible use UiRadioGroup.
  */

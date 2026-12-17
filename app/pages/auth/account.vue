@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Pages › Auth 05–07: signed in with Google, but can't use Something yet.
+// Auth: signed in with Google, but can't use Something yet (pending, no company, inactive).
 definePageMeta({
   layout: 'auth',
   middleware: to => ['pending', 'no-company', 'inactive'].includes(String(to.query.status)) ? undefined : navigateTo('/auth/sign-in'),

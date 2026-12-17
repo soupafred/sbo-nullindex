@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
-// Figma › Components › Tooltip. One short line, no links or actions. Wrap exactly one focusable
+// Tooltip (design system). One short line, no links or actions. Wrap exactly one focusable
 // element. UiIconButton already has one; also use it for truncated text and IDs.
 const { side = 'top' } = defineProps<{ text: string, side?: 'top' | 'bottom' | 'left' | 'right' }>()
 </script>

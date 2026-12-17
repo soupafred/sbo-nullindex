@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Figma › Components › Input, Type = Number. The model is a number, or null when empty.
+ * Number input (design system). The model is a number, or null when empty.
  * Takes Latin digits only: anything else isn't entered, and Khmer or other digits show how to
  * fix it. Range checks (minimum, maximum) belong to the form, on blur and on submit.
  */

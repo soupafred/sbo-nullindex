@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Switch. For settings that apply at once. If the form has a Save button
+// Switch (design system). For settings that apply at once. If the form has a Save button
 // use UiCheckbox. Other attributes (disabled, …) go to the <input>.
 defineOptions({ inheritAttrs: false })
 

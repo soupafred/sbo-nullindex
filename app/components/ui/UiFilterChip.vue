@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Tag, Kind = Filter. An applied filter; the × removes it.
+// Filter tag (design system). An applied filter; the × removes it.
 defineProps<{
   /** Accessible name of the ×. Say which filter it removes. */
   removeLabel: string

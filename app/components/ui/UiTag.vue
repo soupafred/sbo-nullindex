@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 
-// Figma › Components › Tag. Labels a record. Never a status color; that's a badge.
+// Tag (design system). Labels a record. Never a status color; that's a badge.
 // Only a tag that links somewhere reacts to hover. For an applied filter use UiFilterChip.
 defineProps<{ to?: string }>()
 </script>

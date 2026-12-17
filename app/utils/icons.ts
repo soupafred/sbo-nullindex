@@ -7,7 +7,7 @@
  * - `pixelarticons:*` only as retro accents (empty states at 32, Live marker).
  *   Never mix the two sets inside one component.
  *
- * Add an icon to the Figma Style Guide before adding it here.
+ * Add an icon to the Style Guide before adding it here.
  */
 export const ICONS = {
   // Navigation

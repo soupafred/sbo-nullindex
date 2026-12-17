@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Figma › Components › Input: Text, Search and Code. Numbers use UiNumberInput, long text
+ * Input (design system): Text, Search and Code. Numbers use UiNumberInput, long text
  * UiTextarea, choices UiSelect, dates UiDateInput. Keeps exactly what was typed, Khmer digits
  * included. Other attributes (placeholder, name, maxlength, autocomplete, …) go to the <input>.
  */

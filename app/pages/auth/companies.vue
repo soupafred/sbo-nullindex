@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Pages › Auth 08.
+// Auth: choose a company.
 definePageMeta({ layout: 'auth' })
 
 const { t } = useI18n()

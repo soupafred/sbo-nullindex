@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Figma › Components › Input, Type = Textarea. Other attributes go to the <textarea>.
+// Textarea (design system). Other attributes go to the <textarea>.
 defineOptions({ inheritAttrs: false })
 
 const { disabled = false } = defineProps<{ disabled?: boolean }>()

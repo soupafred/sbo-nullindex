@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Figma › Components › Form field. Label above, one control, helper or error below.
+ * Form field (design system). Label above, one control, helper or error below.
  * - Mark optional fields; never mark required ones.
  * - Helper explains format or impact. The error replaces it and says how to fix the problem.
  * - Validate on blur and on submit, not on every keystroke, and keep what was typed.

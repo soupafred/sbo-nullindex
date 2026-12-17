@@ -1,6 +1,6 @@
 /*
  * Design tokens — Something design system v0.1.
- * Source: Figma "Design Official" › Style Guide. Figma `group/name` → `--group-name`.
+ * Source: the Style Guide. A token `group/name` becomes `--group-name`.
  *
  * Components use SEMANTIC tokens only (bg, text, border, action, accent, status, chart,
  * space, radius, size, elevation, motion). Primitive ramps exist to build them.
