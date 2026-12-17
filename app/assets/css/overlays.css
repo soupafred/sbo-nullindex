@@ -1,6 +1,6 @@
 /*
  * Dialog and Drawer (design system › Overlays). Shared look: raised surface, default border,
- * lg radius, lg elevation, on a scrim of the inverse background at 40%.
+ * lg radius, lg elevation, on the scrim, which dims the page in both modes.
  * Header: heading/md title (a question or a verb phrase), optional secondary line, close
  * button. Body scrolls; the footer stays put, actions on the right.
  * Global because both render at the end of <body>, where scoped styles don't reach.
@@ -10,7 +10,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg-inverse) 40%, transparent);
+  background: var(--bg-scrim);
 }
 .ui-scrim[data-state="open"] { animation: ui-fade-in var(--duration-moderate) var(--easing-enter); }
 .ui-scrim[data-state="closed"] { animation: ui-fade-out var(--duration-base) var(--easing-exit); }
