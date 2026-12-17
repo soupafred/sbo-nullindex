@@ -1,0 +1,100 @@
+/*
+ * Dialog and Drawer (design system › Overlays). Shared look: raised surface, default border,
+ * lg radius, lg elevation, on the scrim, which dims the page in both modes.
+ * Header: heading/md title (a question or a verb phrase), optional secondary line, close
+ * button. Body scrolls; the footer stays put, actions on the right.
+ * Global because both render at the end of <body>, where scoped styles don't reach.
+ * Below menus and tooltips, so a Select or Date picker inside a dialog opens above it.
+ */
+.ui-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg-scrim);
+}
+.ui-scrim[data-state="open"] { animation: ui-fade-in var(--duration-moderate) var(--easing-enter); }
+.ui-scrim[data-state="closed"] { animation: ui-fade-out var(--duration-base) var(--easing-exit); }
+
+.ui-sheet {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  box-shadow: var(--elevation-lg);
+  color: var(--text-primary);
+  outline: none;
+  overflow: hidden;
+}
+/* Body and footer; a <form> in form dialogs and drawers. */
+.ui-sheet .sheet-content { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+
+.ui-sheet .sheet-header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16) var(--space-8) var(--space-24);
+}
+.ui-sheet .sheet-heading { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ui-sheet .sheet-title { margin: 0; font: var(--type-heading-md); letter-spacing: var(--type-heading-md-tracking); }
+.ui-sheet .sheet-description { margin: 0; color: var(--text-secondary); font: var(--type-body-md); }
+.ui-sheet .sheet-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-12) var(--space-24) var(--space-24);
+  overflow-y: auto;
+}
+.ui-sheet .sheet-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-24);
+  border-top: 1px solid var(--border-default);
+}
+
+/* -------------------------------------------------------------------- Dialog */
+/* Centered. Form 520 wide, Confirm 440; both keep 24 clear of the window edges. */
+.ui-dialog {
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100vw - 2 * var(--space-24)));
+  max-height: calc(100dvh - 2 * var(--space-24));
+  transform: translate(-50%, -50%);
+}
+.ui-dialog.confirm { width: min(440px, calc(100vw - 2 * var(--space-24))); }
+.ui-dialog.confirm .sheet-body { padding-top: 0; }
+.ui-dialog.confirm .sheet-footer { border-top: 0; }
+.ui-dialog[data-state="open"] { animation: ui-dialog-in var(--duration-moderate) var(--easing-enter); }
+.ui-dialog[data-state="closed"] { animation: ui-fade-out var(--duration-base) var(--easing-exit); }
+@keyframes ui-dialog-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.98); } }
+
+/* -------------------------------------------------------------------- Drawer */
+/* 480 wide, full height less a 12 inset, slides in from the right. */
+.ui-drawer {
+  top: var(--space-12);
+  right: var(--space-12);
+  bottom: var(--space-12);
+  width: min(480px, calc(100vw - 2 * var(--space-12)));
+}
+.ui-drawer[data-state="open"] { animation: ui-drawer-in var(--duration-moderate) var(--easing-enter); }
+.ui-drawer[data-state="closed"] { animation: ui-drawer-out var(--duration-base) var(--easing-exit); }
+@keyframes ui-drawer-in { from { transform: translateX(calc(100% + var(--space-12))); } }
+@keyframes ui-drawer-out { to { transform: translateX(calc(100% + var(--space-12))); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-scrim[data-state="open"],
+  .ui-dialog[data-state="open"],
+  .ui-drawer[data-state="open"] { animation: ui-fade-in var(--duration-fast) linear; }
+  .ui-scrim[data-state="closed"],
+  .ui-dialog[data-state="closed"],
+  .ui-drawer[data-state="closed"] { animation: ui-fade-out var(--duration-fast) linear; }
+}

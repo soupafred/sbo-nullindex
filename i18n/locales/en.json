@@ -39,6 +39,14 @@
     "syncing": "Back online. Syncing {count} change… | Back online. Syncing {count} changes…",
     "synced": "All changes synced."
   },
+  "overlay": {
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "search": "Search",
+    "noResults": "No matches.",
+    "selectDates": "Select Dates",
+    "clearDates": "Clear Dates"
+  },
   "service": {
     "ticket": "Ticket",
     "coupon": "Coupon"
