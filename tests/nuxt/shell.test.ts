@@ -42,7 +42,7 @@ describe('UiCompanySwitcher', () => {
       props: { 'company': 'Angkor Events', 'service': 'Ticket', 'open': false, 'onUpdate:open': (value: boolean) => switcher.setProps({ open: value }) },
     })
     expect(switcher.element.tagName).toBe('BUTTON')
-    expect(switcher.attributes('aria-haspopup')).toBe('true')
+    expect(switcher.attributes('aria-haspopup')).toBe('menu')
     expect(switcher.attributes('aria-expanded')).toBe('false')
     await switcher.trigger('click')
     expect(switcher.emitted('update:open')?.[0]).toEqual([true])

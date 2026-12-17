@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Company and service switcher (design system › Shell). The button at the top of the
 // sidebar: company avatar and name, the active service under it, and chevrons. It only
-// opens and closes the switcher list (v-model:open); the list itself is separate.
+// opens and closes the switcher list (v-model:open); the list itself is separate. The list
+// is a menu (pick and go); locked services are disabled with an "Ask an admin" tooltip.
 // Leave out `service` when the company has one service: the service line is hidden.
 // Long names are cut with an ellipsis; the full name shows on hover.
 const { company, service = undefined, controls = undefined } = defineProps<{
@@ -19,7 +20,7 @@ const open = defineModel<boolean>('open', { default: false })
   <button
     type="button"
     :class="['switcher', { open }]"
-    aria-haspopup="true"
+    aria-haspopup="menu"
     :aria-expanded="open"
     :aria-controls="open ? controls : undefined"
     @click="open = !open"
@@ -66,9 +67,13 @@ const open = defineModel<boolean>('open', { default: false })
   color: var(--text-primary);
   text-align: start;
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--easing-standard);
+  transition: background-color var(--duration-fast) var(--easing-standard);
 }
-.open { border-color: var(--border-focus); }
+/* Open: the hover fill and the normal border; keyboard focus adds the usual ring. */
+.open { background: var(--action-secondary); }
+@media (hover: hover) {
+  .switcher:hover { background: var(--action-secondary); }
+}
 
 .text {
   display: flex;
