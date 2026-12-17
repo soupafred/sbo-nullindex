@@ -1,5 +1,6 @@
-/* Global styles entry — order matters: tokens, then type, base element styles, then controls. */
+/* Global styles entry — order matters: tokens, then type, base element styles, then controls and overlays. */
 @import "./tokens.css";
 @import "./typography.css";
 @import "./base.css";
 @import "./controls.css";
+@import "./overlays.css";

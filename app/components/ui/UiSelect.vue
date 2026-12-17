@@ -2,9 +2,9 @@
 import { SelectContent, SelectItem, SelectItemIndicator, SelectItemText, SelectPortal, SelectRoot, SelectTrigger, SelectViewport } from 'reka-ui'
 
 /*
- * Select with the Select menu (design system).
- * For up to 10 options. Longer lists need the Combobox (not built yet); 2 to 5 options that
- * should stay visible use UiRadioGroup.
+ * Select with the Select menu (design system › Overlays).
+ * For up to 10 options. Longer lists use UiCombobox; 2 to 5 options that should stay visible
+ * use UiRadioGroup. The chosen option is medium weight with a trailing check.
  */
 defineOptions({ inheritAttrs: false })
 
@@ -85,7 +85,4 @@ const selected = computed(() => options.find(o => o.value === model.value))
   max-height: var(--reka-select-content-available-height);
 }
 .ui-select-menu .viewport { padding: var(--space-4); }
-.ui-select-menu .lead { flex: none; color: var(--text-secondary); }
-.ui-select-menu [data-disabled] .lead { color: inherit; }
-.ui-select-menu .check { display: flex; flex: none; }
 </style>

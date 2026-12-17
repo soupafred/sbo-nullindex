@@ -1,6 +1,6 @@
 /*
  * Shared look of form controls (Input, Checkbox, Radio, Switch) and floating
- * menus (Menu, Date picker). Global because several components use them, and because menus
+ * menus (Menu, Combobox, Date picker). Global because several components use them, and because menus
  * render at the end of <body>, where scoped styles don't reach.
  */
 
@@ -94,6 +94,10 @@ button.ui-control:enabled { cursor: pointer; }
 .ui-choice.bare::after { content: ""; position: absolute; inset: -5px; }
 
 /* ------------------------------------------------------------ Floating menu */
+/*
+ * Menu (design system › Overlays): raised surface, default border, md radius, md elevation.
+ * Menus pad 4 and are at least 240 wide; popovers and the date picker set their own padding.
+ */
 .ui-popup {
   z-index: 50;
   border: 1px solid var(--border-default);
@@ -106,7 +110,13 @@ button.ui-control:enabled { cursor: pointer; }
 }
 .ui-popup[data-state="open"] { animation: ui-popup-in var(--duration-base) var(--easing-enter); }
 .ui-popup[data-state="closed"] { animation: ui-fade-out var(--duration-fast) var(--easing-exit); }
+.ui-menu { min-width: 240px; padding: var(--space-4); }
 
+/*
+ * Menu item: 36 high, body/md, optional leading 16 icon in secondary text. The selected
+ * option (Select menus) is medium weight with a trailing check. Danger is for destructive
+ * actions and sits last, after a divider.
+ */
 .ui-menu-item {
   display: flex;
   align-items: center;
@@ -114,16 +124,116 @@ button.ui-control:enabled { cursor: pointer; }
   min-height: var(--size-control-md);
   padding: 0 var(--space-8);
   border-radius: var(--radius-sm);
+  color: var(--text-primary);
   font: var(--type-body-md);
   outline: none;
   cursor: pointer;
   user-select: none;
 }
 .ui-menu-item + .ui-menu-item { margin-top: var(--space-2); }
+.ui-menu-item .iconify { flex: none; color: var(--text-secondary); }
 .ui-menu-item[data-highlighted] { outline: none; background: var(--action-secondary); }
-.ui-menu-item[data-state="checked"] { font: var(--type-label-lg); }
+.ui-menu-item:is([data-state="checked"], [aria-selected="true"]) { font: var(--type-label-lg); }
+.ui-menu-item .check { display: flex; flex: none; }
+.ui-menu-item .check .iconify { color: var(--text-primary); }
 .ui-menu-item[data-disabled] { color: var(--text-disabled); cursor: default; }
+.ui-menu-item[data-disabled] .iconify { color: inherit; }
+.ui-menu-item.danger,
+.ui-menu-item.danger .iconify { color: var(--status-danger-text); }
+.ui-menu-item.danger[data-highlighted] { background: var(--status-danger-tint); }
 .ui-menu-item .label { flex: 1; min-width: 0; }
+.ui-menu-separator { height: 1px; margin: var(--space-2) 0; background: var(--border-default); }
+
+/* -------------------------------------------------------------- Date input */
+/* Date and date range inputs.
+ * The trigger fills the field, so its whole area opens the picker; × sits beside it. */
+.ui-date-input { padding: 0; }
+.ui-date-input:has(> [data-state="open"]) { border-color: var(--border-input-hover); }
+.ui-date-input .trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-12);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.ui-date-input .trigger:enabled { cursor: pointer; }
+.ui-date-input .trigger:has(+ .clear) { padding-right: 0; }
+.ui-date-input .clear {
+  display: flex;
+  flex: none;
+  margin-right: var(--space-12);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ui-date-input .clear:hover { color: var(--text-primary); }
+}
+.ui-date-input .clear .iconify { color: inherit; }
+
+/* ------------------------------------------------------------- Date picker */
+/*
+ * Date picker (design system › Overlays). Calendar under a Date input; weeks start on
+ * Monday. Day: 36 square, label/md. Today is semibold with a mint dot, a picked day is the
+ * primary fill, days inside a range sit on a secondary band, and days outside the allowed
+ * range or the shown month are disabled text.
+ */
+.ui-date-picker { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12); }
+.ui-date-picker .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-8); }
+.ui-date-picker .nav.nav { width: var(--size-control-sm); padding: 0; }
+.ui-date-picker .month { font: var(--type-label-lg-strong); }
+.ui-date-picker table { border-spacing: 0; }
+.ui-date-picker th { width: 36px; height: 20px; padding: 0; color: var(--text-secondary); text-align: center; vertical-align: top; }
+.ui-date-picker td { padding: var(--space-2) 0 0; }
+.ui-date-picker tbody tr:first-child td { padding-top: var(--space-8); }
+.ui-date-picker .day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font: var(--type-label-md);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ui-date-picker .day:hover { background: var(--action-secondary); }
+}
+.ui-date-picker .day:focus-visible { z-index: 1; }
+.ui-date-picker .is-today { font: var(--type-label-md-strong); }
+.ui-date-picker .is-today::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-4);
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--accent-default);
+}
+/* Range band between the two ends, also while the end is being chosen. */
+.ui-date-picker .day:is([data-selected], [data-highlighted]):not([data-selection-start], [data-selection-end]) { border-radius: 0; background: var(--action-secondary); }
+.ui-date-picker .day.day:is([data-disabled], [data-unavailable], [data-outside-view]) { border-radius: var(--radius-md); background: none; color: var(--text-disabled); cursor: default; }
+.ui-date-picker .day:is([data-selection-start], [data-selection-end], .single[data-selected]):not([data-outside-view]) {
+  border-radius: var(--radius-md);
+  background: var(--action-primary);
+  color: var(--action-on-primary);
+  font: var(--type-label-md-strong);
+}
+.ui-date-picker .footer { display: flex; align-items: center; gap: var(--space-8); }
+.ui-date-picker .summary { flex: 1; min-width: 0; margin: 0; color: var(--text-secondary); font: var(--type-body-sm); }
+.ui-date-picker .footer-actions { display: flex; gap: var(--space-8); margin-left: auto; }
 
 @keyframes ui-popup-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes ui-fade-in { from { opacity: 0; } }

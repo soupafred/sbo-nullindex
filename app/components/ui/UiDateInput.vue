@@ -4,7 +4,7 @@ import { parseDate, today as todayIn } from '@internationalized/date'
 import { CalendarCell, CalendarCellTrigger, CalendarGrid, CalendarGridBody, CalendarGridHead, CalendarGridRow, CalendarHeadCell, CalendarHeader, CalendarNext, CalendarPrev, CalendarRoot, PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 
 /*
- * Date input with the single Date picker (design system). The model is a calendar day,
+ * Date input with the single Date picker (design system › Overlays). The model is a calendar day,
  * "2026-12-14", without time or zone. It is shown in the company's date format, and "today"
  * is today in the company's time zone.
  * In an optional UiFormField the value can be cleared: × in the field once set, and Clear in
@@ -171,7 +171,7 @@ function clearAndClose() {
                     :day="day"
                     :month="m.value"
                     v-bind="dayLabel(day)"
-                    :class="['day', { 'is-today': today && day.compare(today) === 0 }]"
+                    :class="['day', 'single', { 'is-today': today && day.compare(today) === 0 }]"
                   >
                     {{ day.day }}
                   </CalendarCellTrigger>
@@ -197,77 +197,3 @@ function clearAndClose() {
     </PopoverPortal>
   </PopoverRoot>
 </template>
-
-<!-- Not scoped: the calendar renders at the end of <body>. -->
-<style>
-/* The trigger fills the field, so its whole area opens the picker; × sits beside it. */
-.ui-date-input { padding: 0; }
-.ui-date-input:has(> [data-state="open"]) { border-color: var(--border-input-hover); }
-.ui-date-input .trigger {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--space-8);
-  min-width: 0;
-  height: 100%;
-  padding: 0 var(--space-12);
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-}
-.ui-date-input .trigger:enabled { cursor: pointer; }
-.ui-date-input .trigger:has(+ .clear) { padding-right: 0; }
-.ui-date-input .clear {
-  display: flex;
-  flex: none;
-  margin-right: var(--space-12);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .ui-date-input .clear:hover { color: var(--text-primary); }
-}
-.ui-date-input .clear .iconify { color: inherit; }
-.ui-date-picker .footer { display: flex; margin-top: var(--space-8); }
-.ui-date-picker { padding: var(--space-12); }
-.ui-date-picker .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-8); }
-.ui-date-picker .nav.nav { width: var(--size-control-sm); padding: 0; }
-.ui-date-picker .month { font: var(--type-label-lg-strong); }
-.ui-date-picker table { border-spacing: 0; }
-.ui-date-picker th { width: 36px; height: 20px; padding: 0; color: var(--text-secondary); text-align: center; vertical-align: top; }
-.ui-date-picker td { padding: var(--space-2) 0 0; }
-.ui-date-picker tbody tr:first-child td { padding-top: var(--space-8); }
-.ui-date-picker .day {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  font: var(--type-label-md);
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .ui-date-picker .day:hover { background: var(--action-secondary); }
-}
-.ui-date-picker .day:is([data-disabled], [data-outside-view]) { background: none; color: var(--text-disabled); cursor: default; }
-.ui-date-picker .day[data-selected]:not([data-outside-view]) { background: var(--action-primary); color: var(--action-on-primary); font: var(--type-label-md-strong); }
-.ui-date-picker .day:focus-visible { z-index: 1; }
-.ui-date-picker .is-today { font: var(--type-label-md-strong); }
-.ui-date-picker .is-today::after {
-  content: "";
-  position: absolute;
-  bottom: var(--space-4);
-  width: var(--space-4);
-  height: var(--space-4);
-  border-radius: var(--radius-full);
-  background: var(--accent-default);
-}
-</style>
