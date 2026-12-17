@@ -15,6 +15,17 @@
     "all": "All",
     "open": "Open {module}"
   },
+  "navigation": {
+    "breadcrumbs": "Breadcrumbs",
+    "back": "Back",
+    "pagination": "Pagination",
+    "range": "Showing {from}–{to} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "previousPage": "Previous Page",
+    "nextPage": "Next Page",
+    "page": "Page {page}"
+  },
   "preferences": {
     "language": "Language",
     "theme": "Theme",
