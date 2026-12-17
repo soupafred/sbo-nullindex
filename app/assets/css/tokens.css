@@ -153,6 +153,7 @@
   --status-success-tint: light-dark(#23a55c24, #3fcf7f29);
   --status-success-border: light-dark(#23a55c4d, #3fcf7f4d);
   --status-success-on: var(--neutral-950);
+  --status-success-on-inverse: light-dark(var(--green-400), var(--green-800)); /* icons on bg-inverse (toast) */
 
   /* Status · warning */
   --status-warning-default: light-dark(var(--amber-600), var(--amber-400));
@@ -160,6 +161,7 @@
   --status-warning-tint: light-dark(#cc810624, #f5b03d29);
   --status-warning-border: light-dark(#cc81064d, #f5b03d4d);
   --status-warning-on: var(--neutral-950);
+  --status-warning-on-inverse: light-dark(var(--amber-400), var(--amber-800));
 
   /* Status · danger */
   --status-danger-default: light-dark(var(--red-600), var(--red-400));
@@ -167,6 +169,7 @@
   --status-danger-tint: light-dark(#dc434324, #ff6b6b29);
   --status-danger-border: light-dark(#dc43434d, #ff6b6b4d);
   --status-danger-on: light-dark(var(--neutral-0), var(--neutral-950));
+  --status-danger-on-inverse: light-dark(var(--red-400), var(--red-700));
   --status-danger-solid: light-dark(var(--red-700), var(--red-400));
   --status-danger-hover: light-dark(var(--red-800), var(--red-500));
   --status-danger-pressed: light-dark(var(--red-900), var(--red-600));
@@ -177,6 +180,7 @@
   --status-info-tint: light-dark(#4277f124, #7aa2ff29);
   --status-info-border: light-dark(#4277f14d, #7aa2ff4d);
   --status-info-on: light-dark(var(--neutral-0), var(--neutral-950));
+  --status-info-on-inverse: light-dark(var(--blue-400), var(--blue-700));
   --status-info-solid: light-dark(var(--blue-700), var(--blue-400));
 
   /* Brand · Google sign-in button. Fixed by Google branding rules. */
