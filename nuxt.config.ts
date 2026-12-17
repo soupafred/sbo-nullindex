@@ -5,6 +5,18 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon/module', '@nuxt/image', '@nuxt/test-utils/module', '@nuxt/devtools', '@pinia/nuxt', '@nuxtjs/i18n'],
   devtools: { enabled: true },
 
+  // Favicon set (Style Guide › Logo): an SVG that follows the browser's light or dark
+  // mode, an ICO with 16, 32 and 48 px for older browsers, a 180 px Apple touch icon.
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+    },
+  },
+
   // Design tokens, typography and base styles (Style Guide v0.1).
   css: ['~/assets/css/main.css'],
 

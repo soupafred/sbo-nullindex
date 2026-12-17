@@ -2,7 +2,8 @@
 /*
  * Offline bar (design system › Feedback). Slim bar above the whole app, full
  * width, while offline or syncing. People keep working offline; changes are queued and
- * synced when the connection is back.
+ * synced when the connection is back. Going offline is announced at once (alert
+ * region); syncing and synced are announced politely (status region).
  */
 const { state, pending = 0 } = defineProps<{
   state: 'offline' | 'syncing' | 'synced'
@@ -22,8 +23,7 @@ const message = computed(() => state === 'syncing'
 <template>
   <div
     :class="['bar', state]"
-    role="status"
-    :aria-live="state === 'offline' ? 'assertive' : 'polite'"
+    :role="state === 'offline' ? 'alert' : 'status'"
   >
     <Icon
       :name="ICON[state]"
