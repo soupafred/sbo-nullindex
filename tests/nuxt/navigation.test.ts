@@ -171,6 +171,14 @@ describe('UiPagination', () => {
     expect(wrapper.emitted('update:page')).toEqual([[65], [64]])
   })
 
+  it('keeps only the range text when everything fits on one page', async () => {
+    for (const kind of ['simple', 'numbered'] as const) {
+      const wrapper = await mountSuspended(UiPagination, { props: { total: 6, pageSize: 20, kind } })
+      expect(wrapper.get('.range').text()).toBe('Showing 1–6 of 6')
+      expect(wrapper.find('button').exists()).toBe(false)
+    }
+  })
+
   it('shows nothing without results', async () => {
     const wrapper = await mountSuspended(UiPagination, { props: { total: 0, pageSize: 20 } })
     expect(wrapper.find('nav').exists()).toBe(false)

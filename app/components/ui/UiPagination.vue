@@ -38,8 +38,9 @@ function go(target: number) {
       {{ t('navigation.range', { from: format.number(from), to: format.number(to), total: format.number(total) }) }}
     </p>
 
+    <!-- One page: only the range text, no page buttons. -->
     <div
-      v-if="kind === 'simple'"
+      v-if="kind === 'simple' && last > 1"
       class="pager"
     >
       <UiButton
@@ -61,7 +62,7 @@ function go(target: number) {
     </div>
 
     <div
-      v-else
+      v-else-if="last > 1"
       class="pager"
     >
       <UiIconButton
@@ -120,7 +121,7 @@ function go(target: number) {
 .pager {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-8);
   margin-left: auto;
 }
 
