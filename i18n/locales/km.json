@@ -15,6 +15,17 @@
     "all": "ទាំងអស់",
     "open": "បើក{module}"
   },
+  "navigation": {
+    "breadcrumbs": "ផ្លូវរុករក",
+    "back": "ថយក្រោយ",
+    "pagination": "ការរុករកទំព័រ",
+    "range": "កំពុងបង្ហាញ {from}–{to} នៃ {total}",
+    "previous": "មុន",
+    "next": "បន្ទាប់",
+    "previousPage": "ទំព័រមុន",
+    "nextPage": "ទំព័របន្ទាប់",
+    "page": "ទំព័រ {page}"
+  },
   "preferences": {
     "language": "ភាសា",
     "theme": "រូបរាង",
