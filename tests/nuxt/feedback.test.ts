@@ -45,11 +45,11 @@ describe('UiOfflineBar', () => {
     expect(bar.text()).toBe('Back online. Syncing 1 change…')
   })
 
-  it('is assertive only while offline', async () => {
+  it('is an alert only while offline', async () => {
     const bar = await mountSuspended(UiOfflineBar, { props: { state: 'offline' } })
-    expect(bar.attributes('aria-live')).toBe('assertive')
+    expect(bar.attributes('role')).toBe('alert')
     await bar.setProps({ state: 'synced' })
-    expect(bar.attributes('aria-live')).toBe('polite')
+    expect(bar.attributes('role')).toBe('status')
   })
 })
 
