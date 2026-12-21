@@ -67,7 +67,13 @@
     "selectRow": "Select {name}",
     "refreshing": "Refreshing",
     "removeFilter": "Remove {filter}",
-    "clearAll": "Clear All"
+    "clearAll": "Clear All",
+    "pageSelected": "All {count} {noun} on this page are selected.",
+    "selectAll": "Select all {total} {noun}",
+    "allSelected": "All {total} {noun} are selected.",
+    "clearSelection": "Clear selection",
+    "countFiltered": "{matched} of {total} {noun}",
+    "countTotal": "{total} {noun}"
   },
   "service": {
     "ticket": "Ticket",

@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { UiFilterBar, UiProgressBar, UiTable } from '#components'
+import { UiFilterBar, UiProgressBar, UiResultCount, UiTable } from '#components'
 import type { TableColumn } from '~/types/Table'
 
 interface Order { id: string, name: string, email: string, amount: number }
@@ -98,6 +98,54 @@ describe('UiTable', () => {
     })
     expect(table.find('table').exists()).toBe(false)
     expect(table.text()).toBe('No Orders Match These Filters')
+  })
+
+  it('offers to select every matching row once the page is selected', async () => {
+    const noun = (n: number) => (n === 1 ? 'order' : 'orders')
+    const props = { ...base, rows: ORDERS, selectable: true, total: 1284, noun, selected: ['ORD-1'] }
+    const table = await mountSuspended(UiTable, { props })
+    expect(table.find('tr.offer').exists()).toBe(false)
+
+    await table.setProps({ selected: ['ORD-1', 'ORD-2'] })
+    const offer = table.find('tr.offer')
+    expect(offer.text()).toBe('All 2 orders on this page are selected. Select all 1,284 orders')
+    await offer.find('button').trigger('click')
+    expect(table.emitted('update:allSelected')![0]).toEqual([true])
+
+    await table.setProps({ allSelected: true })
+    expect(table.find('tr.offer').text()).toBe('All 1,284 orders are selected. Clear selection')
+    // Unchecking a row goes back to page selection.
+    await table.findAll('tbody input[type="checkbox"]')[0]!.setValue(false)
+    expect(table.emitted('update:allSelected')!.at(-1)).toEqual([false])
+    expect(table.emitted('update:selected')!.at(-1)).toEqual([['ORD-2']])
+  })
+
+  it('opens a clickable row, but not from its own controls', async () => {
+    const table = await mountSuspended(UiTable, {
+      props: { ...base, rows: ORDERS, selectable: true, rowTo: (r: Order) => `/acme/order/${r.id}` },
+    })
+    const row = table.findAll('tbody tr')[0]!
+    expect(row.attributes('tabindex')).toBe('0')
+    const router = useRouter()
+    const push = vi.spyOn(router, 'push')
+    await row.find('input').trigger('click')
+    expect(push).not.toHaveBeenCalled()
+    await row.findAll('td')[1]!.trigger('click')
+    expect(push).toHaveBeenCalledWith('/acme/order/ORD-1')
+    await row.trigger('keydown', { key: 'Enter' })
+    expect(push).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('UiResultCount', () => {
+  const noun = (n: number) => (n === 1 ? 'order' : 'orders')
+  it('shows the match count in bold, or only the total', async () => {
+    const filtered = await mountSuspended(UiResultCount, { props: { matched: 24, total: 1284, noun } })
+    expect(filtered.text()).toBe('24 of 1,284 orders')
+    expect(filtered.find('strong').text()).toBe('24')
+    const all = await mountSuspended(UiResultCount, { props: { total: 1284, noun } })
+    expect(all.text()).toBe('1,284 orders')
+    expect(all.find('strong').exists()).toBe(false)
   })
 })
 

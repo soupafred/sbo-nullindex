@@ -117,10 +117,14 @@
   --bg-surface: light-dark(var(--neutral-50), var(--neutral-875));
   --bg-inverse: light-dark(var(--neutral-950), var(--neutral-25));
   --bg-scrim: light-dark(#0b0d0e66, #00000099); /* behind dialogs and drawers: Ink 40% / black 60% */
+  --bg-hover: light-dark(var(--neutral-100), var(--neutral-800)); /* clickable rows and list items; neutral only */
+  --bg-selected: light-dark(var(--mint-100), var(--mint-950)); /* selected row, always with the accent bar and a checked box */
+  --bg-table-header: light-dark(var(--neutral-150), var(--neutral-875));
 
   /* Border */
   --border-default: light-dark(var(--neutral-150), var(--neutral-750));
   --border-strong: light-dark(var(--neutral-200), var(--neutral-600));
+  --border-table-header: light-dark(var(--neutral-200), var(--neutral-700)); /* line under the table header row */
   --border-focus: var(--mint-400);
   --border-input: var(--neutral-400);
   --border-input-hover: light-dark(var(--neutral-500), var(--neutral-300));
