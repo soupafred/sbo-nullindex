@@ -62,6 +62,13 @@
     "selected": "{count} selected",
     "actions": "Bulk Actions"
   },
+  "table": {
+    "selectPage": "Select All On This Page",
+    "selectRow": "Select {name}",
+    "refreshing": "Refreshing",
+    "removeFilter": "Remove {filter}",
+    "clearAll": "Clear All"
+  },
   "service": {
     "ticket": "Ticket",
     "coupon": "Coupon"
