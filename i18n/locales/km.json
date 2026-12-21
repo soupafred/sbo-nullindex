@@ -62,6 +62,19 @@
     "selected": "បានជ្រើសរើសចំនួន {count}",
     "actions": "សកម្មភាពសម្រាប់ទិន្នន័យដែលបានជ្រើសរើស"
   },
+  "table": {
+    "selectPage": "ជ្រើសរើសទិន្នន័យទាំងអស់ក្នុងទំព័រនេះ",
+    "selectRow": "ជ្រើសរើស {name}",
+    "refreshing": "កំពុងធ្វើបច្ចុប្បន្នភាព",
+    "removeFilter": "ដកចេញ {filter}",
+    "clearAll": "សម្អាតទាំងអស់",
+    "pageSelected": "បានជ្រើសរើស {noun} ទាំងអស់ចំនួន {count} ក្នុងទំព័រនេះ។",
+    "selectAll": "ជ្រើសរើស {noun} ទាំងអស់ចំនួន {total}",
+    "allSelected": "បានជ្រើសរើស {noun} ទាំងអស់ចំនួន {total}។",
+    "clearSelection": "សម្អាតការជ្រើសរើស",
+    "countFiltered": "{noun} {matched} ក្នុងចំណោម {total}",
+    "countTotal": "{noun} ចំនួន {total}"
+  },
   "service": {
     "ticket": "សំបុត្រ",
     "coupon": "គូប៉ុង"
