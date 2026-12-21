@@ -68,12 +68,12 @@
     "refreshing": "កំពុងធ្វើបច្ចុប្បន្នភាព",
     "removeFilter": "ដកចេញ {filter}",
     "clearAll": "សម្អាតទាំងអស់",
-    "pageSelected": "បានជ្រើសរើស{noun}ទាំងអស់ចំនួន {count} ក្នុងទំព័រនេះ។",
-    "selectAll": "ជ្រើសរើស{noun}ទាំងអស់ចំនួន {total}",
-    "allSelected": "បានជ្រើសរើស{noun}ទាំងអស់ចំនួន {total}។",
+    "pageSelected": "បានជ្រើសរើស {noun} ទាំងអស់ចំនួន {count} ក្នុងទំព័រនេះ។",
+    "selectAll": "ជ្រើសរើស {noun} ទាំងអស់ចំនួន {total}",
+    "allSelected": "បានជ្រើសរើស {noun} ទាំងអស់ចំនួន {total}។",
     "clearSelection": "សម្អាតការជ្រើសរើស",
-    "countFiltered": "{matched} ក្នុងចំណោម{noun}ចំនួន {total}",
-    "countTotal": "{noun}ចំនួន {total}"
+    "countFiltered": "{noun} {matched} ក្នុងចំណោម {total}",
+    "countTotal": "{noun} ចំនួន {total}"
   },
   "service": {
     "ticket": "សំបុត្រ",
