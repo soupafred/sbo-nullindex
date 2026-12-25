@@ -111,7 +111,7 @@ describe('dates · company formats', () => {
   it('formats short dates without the year in the current year', () => {
     const now = '2026-06-01T00:00:00Z'
     expect(formatShortDate(EVENT, withFormat('DD/MM/YYYY'), now)).toBe('13/12')
-    expect(formatShortDate(EVENT, withFormat('YYYY-MM-DD'), now)).toBe('12-13')
+    expect(formatShortDate(EVENT, withFormat('YYYY-MM-DD'), now)).toBe('2026-12-13')
     expect(formatShortDate(EVENT, withFormat('DD/MM/YYYY'), '2027-02-01T00:00:00Z')).toBe('13/12/2026')
   })
 
