@@ -1,17 +1,18 @@
 /**
- * Display formatting for dates, numbers and money, following the Style Guide
- * ("Content and language › Dates, numbers and money").
+ * Display formatting for dates, times, numbers and money, following the Style Guide
+ * ("Content and language › Dates, numbers and money", "Date and time settings",
+ * "Date formats", "Time formats", "Khmer 12-hour time").
  *
- * - Latin digits in both languages (project decision), comma thousands, dot decimals.
+ * - Latin digits in both languages, comma thousands, dot decimals.
  * - Raw `Intl` output for `km` doesn't always match the guide (e.g. USD as `1,240.00$`),
  *   so numbers and money are formatted with fixed rules here, not per locale.
- * - Dates follow `DateSettings`: UI language, the company's date format and time zone.
+ * - Dates follow `DateSettings`: UI language, date format, time format and time zone.
  *   Never rely on the runtime's time zone: the server and the browser would disagree.
  * - Inputs are raw API values: numbers, and ISO 8601 strings, epoch milliseconds or Date
  *   objects for instants.
  *
- * In components use `useFormat()`, which binds the current language and the company's
- * format settings (`useFormatSettings()`).
+ * In components use `useFormat()`, which binds the current language and the format settings
+ * (`useFormatSettings()`).
  */
 
 export type AppLocale = 'en' | 'km'
@@ -19,29 +20,36 @@ export type AppLocale = 'en' | 'km'
 export type DateInput = string | number | Date
 
 /**
- * Company date formats, chosen per company so reports stay consistent for each operator.
- * `MMM` is the month name; its length comes from the `monthName` setting.
+ * Date formats. `MMM` is the month name; its length comes from the `monthName` setting.
  *
- * - `D MMM YYYY`   13 Dec 2026 / 13 December 2026 (Style Guide default)
- * - `MMM D, YYYY`  Dec 13, 2026 / December 13, 2026
- * - `DD/MM/YYYY`   13/12/2026
- * - `YYYY-MM-DD`   2026-12-13
+ * - `D MMM YYYY`   25 Dec 2026 / 25 December 2026 (default)
+ * - `MMM D, YYYY`  Dec 25, 2026 / December 25, 2026
+ * - `YYYY-MM-DD`   2026-12-25
  *
- * Numeric month-first (`12/13/2026`) is deliberately not offered: the guide forbids it.
- * Khmer always puts the day first for named months (`13 ធ្នូ 2026`), the Khmer convention.
+ * Only these: no day-month numbers (25/12/2026), no month-first numbers, no two-digit years.
+ * Khmer shows every month-name format day first: `25 ធ្នូ 2026`.
  */
-export const DATE_FORMATS = ['D MMM YYYY', 'MMM D, YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'] as const
+export const DATE_FORMATS = ['D MMM YYYY', 'MMM D, YYYY', 'YYYY-MM-DD'] as const
 export type DateFormat = typeof DATE_FORMATS[number]
 
-/** Month name length everywhere a month is named (dates, short dates, ranges). */
+/** Month name length everywhere a month is named. */
 export const MONTH_NAMES = ['short', 'long'] as const
 export type MonthName = typeof MONTH_NAMES[number]
 
-export interface FormatSettings {
+/** `24h` = 19:30 (default), `12h` = 7:30 PM (Khmer: 7:30 យប់). */
+export const TIME_FORMATS = ['24h', '12h'] as const
+export type TimeFormat = typeof TIME_FORMATS[number]
+
+/** The parts a person can choose for themselves (web display only). */
+export interface DisplayFormat {
   dateFormat: DateFormat
   /** `short` = Dec, `long` = December. Khmer has one form, so it looks the same either way. */
   monthName: MonthName
-  /** IANA time zone, e.g. `Asia/Phnom_Penh`. */
+  timeFormat: TimeFormat
+}
+
+export interface FormatSettings extends DisplayFormat {
+  /** IANA time zone, e.g. `Asia/Phnom_Penh`. A company setting only. */
   timeZone: string
 }
 
@@ -49,10 +57,11 @@ export interface DateSettings extends FormatSettings {
   locale: AppLocale
 }
 
-/** Used until a company's own settings are loaded (Cambodia, ICT, UTC+7). */
+/** Before sign-in, and until a company's own settings are loaded: 25 Dec 2026, 24-hour, Phnom Penh (UTC+7). */
 export const DEFAULT_FORMAT_SETTINGS: Readonly<FormatSettings> = {
   dateFormat: 'D MMM YYYY',
   monthName: 'short',
+  timeFormat: '24h',
   timeZone: 'Asia/Phnom_Penh',
 }
 
@@ -62,6 +71,10 @@ export function isDateFormat(value: unknown): value is DateFormat {
 
 export function isMonthName(value: unknown): value is MonthName {
   return (MONTH_NAMES as readonly unknown[]).includes(value)
+}
+
+export function isTimeFormat(value: unknown): value is TimeFormat {
+  return (TIME_FORMATS as readonly unknown[]).includes(value)
 }
 
 export function isValidTimeZone(value: unknown): value is string {
@@ -80,8 +93,18 @@ export function normalizeFormatSettings(value: Partial<FormatSettings> | null | 
   return {
     dateFormat: isDateFormat(value?.dateFormat) ? value.dateFormat : DEFAULT_FORMAT_SETTINGS.dateFormat,
     monthName: isMonthName(value?.monthName) ? value.monthName : DEFAULT_FORMAT_SETTINGS.monthName,
+    timeFormat: isTimeFormat(value?.timeFormat) ? value.timeFormat : DEFAULT_FORMAT_SETTINGS.timeFormat,
     timeZone: isValidTimeZone(value?.timeZone) ? value.timeZone : DEFAULT_FORMAT_SETTINGS.timeZone,
   }
+}
+
+/** A person's own choices: only valid values are kept, missing ones follow the company. */
+export function normalizeDisplayFormat(value: Partial<DisplayFormat> | null | undefined): Partial<DisplayFormat> {
+  const out: Partial<DisplayFormat> = {}
+  if (isDateFormat(value?.dateFormat)) out.dateFormat = value.dateFormat
+  if (isMonthName(value?.monthName)) out.monthName = value.monthName
+  if (isTimeFormat(value?.timeFormat)) out.timeFormat = value.timeFormat
+  return out
 }
 
 const MINUS = '−'
@@ -92,6 +115,24 @@ const KM_MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេ
 const KM_NOW = 'ឥឡូវ'
 const KM_YESTERDAY = 'ម្សិលមិញ'
 const KM_AGO = { minute: 'នាទី\u200Bមុន', hour: 'ម៉ោង\u200Bមុន' }
+
+/**
+ * Khmer 12-hour day-part markers, used instead of AM/PM, by the hour they start at:
+ * 00 អធ្រាត្រ · 01–04 ទៀបភ្លឺ · 05–11 ព្រឹក · 12 ថ្ងៃត្រង់ · 13–16 រសៀល · 17–18 ល្ងាច · 19–23 យប់.
+ */
+const KM_DAY_PARTS: ReadonlyArray<readonly [number, string]> = [
+  [19, 'យប់'],
+  [17, 'ល្ងាច'],
+  [13, 'រសៀល'],
+  [12, 'ថ្ងៃត្រង់'],
+  [5, 'ព្រឹក'],
+  [1, 'ទៀបភ្លឺ'],
+  [0, 'អធ្រាត្រ'],
+]
+
+function khmerDayPart(hour: number): string {
+  return KM_DAY_PARTS.find(([from]) => hour >= from)![1]
+}
 
 function toDate(value: DateInput): Date {
   return value instanceof Date ? value : new Date(value)
@@ -120,7 +161,7 @@ function numberFormat(options: Intl.NumberFormatOptions): Intl.NumberFormat {
 }
 
 // en-US, not en-GB: en-GB abbreviates September as "Sept"; the guide uses three letters. Word
-// order is built here from the company format, never taken from the locale.
+// order is built here from the date format, never taken from the locale.
 function dateFormat(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   const key = `d|${JSON.stringify(options)}`
   let f = cache.get(key) as Intl.DateTimeFormat | undefined
@@ -152,6 +193,13 @@ function dateParts(date: Date, timeZone: string) {
   const parts = dateFormat({ year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).formatToParts(date)
   const get = (type: Intl.DateTimeFormatPartTypes) => parts.find(p => p.type === type)?.value ?? ''
   return { day: get('day'), month: get('month'), year: get('year') }
+}
+
+/** Hour (0–23) and zero-padded minute of an instant in a time zone. */
+function clockParts(date: Date, timeZone: string) {
+  const parts = dateFormat({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone }).formatToParts(date)
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find(p => p.type === type)?.value ?? ''
+  return { hour: Number(get('hour')), minute: get('minute') }
 }
 
 // ------------------------------------------------------------------ Numbers
@@ -204,7 +252,7 @@ interface DayParts {
   /** Zero-padded: `03` */
   month: string
   year: string
-  /** Month name in the UI language, at the company's length: `Dec` / `December` / `ធ្នូ` */
+  /** Month name in the UI language, at the chosen length: `Dec` / `December` / `ធ្នូ` */
   monthName: string
 }
 
@@ -221,63 +269,71 @@ function monthFirst(s: DateSettings): boolean {
   return s.dateFormat === 'MMM D, YYYY' && s.locale === 'en'
 }
 
-/**
- * Day and month without the year: `13 Dec` · `Dec 13` · `13/12`. YYYY-MM-DD keeps the full
- * date, because `12-13` reads as a range.
- */
+/** Day and month, no year, month named: `25 Dec` · `Dec 25`. No leading zero on the day. */
 function dayMonth(p: DayParts, s: DateSettings): string {
   const d = String(Number(p.day))
-  switch (s.dateFormat) {
-    case 'D MMM YYYY':
-    case 'MMM D, YYYY': return monthFirst(s) ? `${p.monthName} ${d}` : `${d} ${p.monthName}`
-    case 'DD/MM/YYYY': return `${p.day}/${p.month}`
-    case 'YYYY-MM-DD': return fullDate(p, s)
-  }
+  return monthFirst(s) ? `${p.monthName} ${d}` : `${d} ${p.monthName}`
 }
 
 function fullDate(p: DayParts, s: DateSettings): string {
-  switch (s.dateFormat) {
-    case 'D MMM YYYY':
-    case 'MMM D, YYYY': return monthFirst(s) ? `${dayMonth(p, s)}, ${p.year}` : `${dayMonth(p, s)} ${p.year}`
-    case 'DD/MM/YYYY': return `${p.day}/${p.month}/${p.year}`
-    case 'YYYY-MM-DD': return `${p.year}-${p.month}-${p.day}`
-  }
+  if (s.dateFormat === 'YYYY-MM-DD') return `${p.year}-${p.month}-${p.day}`
+  return monthFirst(s) ? `${dayMonth(p, s)}, ${p.year}` : `${dayMonth(p, s)} ${p.year}`
 }
 
 /**
- * Full date in the company's format:
- * `13 Dec 2026` · `Dec 13, 2026` · `13 December 2026` · `13/12/2026` · `2026-12-13` · `13 ធ្នូ 2026`.
+ * Full date, always with the year:
+ * `25 Dec 2026` · `Dec 25, 2026` · `25 December 2026` · `2026-12-25` · `25 ធ្នូ 2026`.
  */
 export function formatDate(value: DateInput, s: DateSettings): string {
   return fullDate(partsOf(toDate(value), s), s)
 }
 
 /**
- * Date without the year, for tables and charts: `13 Dec` · `Dec 13` · `13 December` · `13/12`.
- * YYYY-MM-DD always shows the full date (`2026-12-13`). Any format shows the full date when
- * the value isn't in the current year (relative to `now`).
+ * Chart axis labels only; everywhere else use formatDate. Drops the year for dates in the
+ * current year (relative to `now`): `25 Dec` · `Dec 25` · `25 December`. YYYY-MM-DD and dates
+ * from another year stay in full. If full dates crowd an axis, show fewer labels.
  */
-export function formatShortDate(value: DateInput, s: DateSettings, now: DateInput = new Date()): string {
+export function formatAxisDate(value: DateInput, s: DateSettings, now: DateInput = new Date()): string {
   const p = partsOf(toDate(value), s)
-  return p.year === dateParts(toDate(now), s.timeZone).year ? dayMonth(p, s) : fullDate(p, s)
+  const sameYear = p.year === dateParts(toDate(now), s.timeZone).year
+  return sameYear && s.dateFormat !== 'YYYY-MM-DD' ? dayMonth(p, s) : fullDate(p, s)
 }
 
-/** `19:30`, 24-hour, in the company's time zone. */
+/**
+ * Time in the chosen time format:
+ * - 24-hour: `19:30` · `05:00` · `00:00` (two-digit hour), in both languages
+ * - 12-hour: `7:30 PM` · `5:00 AM` · `12:00 AM` (no leading zero)
+ * - Khmer 12-hour: `7:30 យប់`, a day-part marker instead of AM/PM
+ */
 export function formatTime(value: DateInput, s: DateSettings): string {
-  return dateFormat({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: s.timeZone }).format(toDate(value))
+  const { hour, minute } = clockParts(toDate(value), s.timeZone)
+  if (s.timeFormat === '24h') return `${String(hour).padStart(2, '0')}:${minute}`
+  return `${hour % 12 || 12}:${minute} ${twelveHourMarker(hour, s.locale)}`
 }
 
-/** `13 Dec 2026, 19:30` (or the company's date format), 24-hour. */
+function twelveHourMarker(hour: number, locale: AppLocale): string {
+  if (locale === 'km') return khmerDayPart(hour)
+  return hour < 12 ? 'AM' : 'PM'
+}
+
+/** Chart axis hour labels: `08` (24-hour), `8 AM` (12-hour), `8 ព្រឹក` (Khmer 12-hour). */
+export function formatAxisHour(value: DateInput, s: DateSettings): string {
+  const { hour } = clockParts(toDate(value), s.timeZone)
+  if (s.timeFormat === '24h') return String(hour).padStart(2, '0')
+  return `${hour % 12 || 12} ${twelveHourMarker(hour, s.locale)}`
+}
+
+/** Date, comma, time: `25 Dec 2026, 19:30` · `Dec 25, 2026, 7:30 PM` · `25 ធ្នូ 2026, 7:30 យប់`. */
 export function formatDateTime(value: DateInput, s: DateSettings): string {
   return `${formatDate(value, s)}, ${formatTime(value, s)}`
 }
 
 /**
- * Named-month formats collapse what the two ends share; en dash with no spaces between
- * days, spaced otherwise:
- * - `13–15 Dec 2026` · `28 Nov – 13 Dec 2026` · `28 Dec 2026 – 2 Jan 2027`
- * - `Dec 13–15, 2026` · `Nov 28 – Dec 13, 2026` · `Dec 28, 2026 – Jan 2, 2027`
- * Numeric formats: `13/12/2026 – 15/12/2026`. Same day: a single date.
+ * Month-name formats collapse what the two ends share; en dash with no spaces within one
+ * month, spaced otherwise:
+ * - `25–27 Dec 2026` · `28 Nov – 25 Dec 2026` · `28 Dec 2026 – 2 Jan 2027`
+ * - `Dec 25–27, 2026` · `Nov 28 – Dec 25, 2026` · `Dec 28, 2026 – Jan 2, 2027`
+ * YYYY-MM-DD: both dates in full, `2026-12-25 – 2026-12-27`. Same day: a single date.
  */
 export function formatDateRange(start: DateInput, end: DateInput, s: DateSettings): string {
   const a = partsOf(toDate(start), s)
@@ -286,8 +342,7 @@ export function formatDateRange(start: DateInput, end: DateInput, s: DateSetting
   const sameMonth = sameYear && a.month === b.month
   if (sameMonth && a.day === b.day) return fullDate(a, s)
 
-  const named = s.dateFormat === 'D MMM YYYY' || s.dateFormat === 'MMM D, YYYY'
-  if (!named || !sameYear) return `${fullDate(a, s)} – ${fullDate(b, s)}`
+  if (s.dateFormat === 'YYYY-MM-DD' || !sameYear) return `${fullDate(a, s)} – ${fullDate(b, s)}`
 
   const da = String(Number(a.day))
   const db = String(Number(b.day))
@@ -325,8 +380,8 @@ export function formatRelativeTime(value: DateInput, s: DateSettings, now: DateI
   return s.locale === 'en' ? capitalize(text) : text
 }
 
-/** `December 2026`: title of a calendar month. Always the full name, whatever the company format. */
+/** `December 2026`: title of a calendar month. Always the full name, whatever the date format. */
 export function formatMonthYear(day: string, locale: AppLocale): string {
-  const p = partsOf(toDate(day), { locale, dateFormat: 'D MMM YYYY', monthName: 'long', timeZone: 'UTC' })
+  const p = partsOf(toDate(day), { ...DEFAULT_FORMAT_SETTINGS, locale, monthName: 'long', timeZone: 'UTC' })
   return `${p.monthName} ${p.year}`
 }

@@ -7,9 +7,10 @@ import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigg
 /*
  * Date range input with the range Date picker (design system › Overlays). The model is two
  * calendar days, { start: "2026-12-14", end: "2026-12-18" }, without time or zone, shown as
- * one range in the company's date format.
- * Picking two days only marks them: the footer shows the range and Apply sets it. Clear
- * empties the marks; closing without Apply keeps the old value.
+ * one range in the user's date format.
+ * Picking two days only marks them: the range shows on its own line above Clear and Apply,
+ * in the user's date format, and Apply sets it. The month title is always the full month and year.
+ * Clear empties the marks; closing without Apply keeps the old value.
  * In an optional UiFormField the value can be removed: × in the field, or Clear then Apply.
  */
 defineOptions({ inheritAttrs: false })
@@ -190,7 +191,7 @@ function clear() {
             </RangeCalendarGridBody>
           </RangeCalendarGrid>
         </RangeCalendarRoot>
-        <div class="footer">
+        <div class="footer range">
           <p
             class="summary"
             aria-live="polite"
