@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { AppLocale } from '~/utils/format'
+
 // Auth: sign in, signing in, cancelled, failed, signed out and session expired. The state is
 // in the URL (?status=…), because people arrive in most of them by redirect. Anything unknown
 // shows the plain sign-in.
@@ -6,10 +8,9 @@ definePageMeta({ layout: 'auth' })
 
 const STATUSES = ['signing-in', 'cancelled', 'failed', 'signed-out', 'expired'] as const
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const { signIn, signInError } = useSession()
-const { settings } = useFormatSettings()
 
 const status = computed(() => STATUSES.find(s => s === route.query.status) ?? 'sign-in')
 
@@ -24,11 +25,8 @@ const heading = computed(() => {
 })
 useHead({ title: () => heading.value.title })
 
-// Support reference, so it always uses the same sortable format, not the company's.
-const errorReference = computed(() => {
-  const format = { ...settings.value, locale: 'en' as const, dateFormat: 'YYYY-MM-DD' as const }
-  return `${signInError.code} · ${formatDate(signInError.at, format)} ${formatTime(signInError.at, format)}`
-})
+// Nobody is signed in here, so the time uses the default date and time settings.
+const errorTime = computed(() => formatDateTime(signInError.at, { ...DEFAULT_FORMAT_SETTINGS, locale: locale.value as AppLocale }))
 </script>
 
 <template>
@@ -46,7 +44,7 @@ const errorReference = computed(() => {
     <template v-if="status === 'failed'">
       <dl>
         <dt>{{ t('auth.failed.code') }}</dt>
-        <dd>{{ errorReference }}</dd>
+        <dd>{{ signInError.code }} · <span class="when">{{ errorTime }}</span></dd>
       </dl>
       <UiButton @click="signIn">
         {{ t('auth.failed.retry') }}
@@ -83,5 +81,7 @@ dl {
 }
 dt { color: var(--text-secondary); font: var(--type-label-sm); }
 dd { margin: 0; font: var(--type-mono-code-sm); }
+/* DM Mono has no Khmer: the Khmer month name and the time beside it use the Khmer text style. */
+.when:lang(km) { font: var(--type-body-xs); }
 .hint { margin: 0; color: var(--text-secondary); font: var(--type-body-xs); }
 </style>

@@ -5,7 +5,7 @@ import { CalendarCell, CalendarCellTrigger, CalendarGrid, CalendarGridBody, Cale
 
 /*
  * Date input with the single Date picker (design system › Overlays). The model is a calendar day,
- * "2026-12-14", without time or zone. It is shown in the company's date format, and "today"
+ * "2026-12-14", without time or zone. It is shown in the user's date format, and "today"
  * is today in the company's time zone.
  * In an optional UiFormField the value can be cleared: × in the field once set, and Clear in
  * the picker footer. Required dates have neither.

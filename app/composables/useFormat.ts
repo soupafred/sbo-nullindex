@@ -1,22 +1,25 @@
 import type { AppLocale, Currency, DateInput, DateSettings } from '~/utils/format'
 
 /**
- * Format helpers bound to the current UI language and the company's format settings
- * (date format + time zone, from `useFormatSettings()`). Use this in components so every
- * displayed number, date and amount follows the Style Guide and the company preference.
+ * Format helpers bound to the current UI language and the date and time settings
+ * (`useFormatSettings()`). Use this in components so every displayed number, date and amount
+ * follows the Style Guide.
  *
- * Date helpers take an optional `timeZone` for values that belong to somewhere else
- * (e.g. an event's own time zone); otherwise the company's zone is used.
+ * By default dates follow the web display settings: the person's own date and time format if
+ * they chose one, else the company's. Exports and emails must pass `{ company: true }`, so files
+ * a company keeps as records always use the company's format. Times are always in the
+ * company's time zone.
  */
-export function useFormat() {
+export function useFormat({ company = false }: { company?: boolean } = {}) {
   const { locale } = useI18n()
-  const { settings } = useFormatSettings()
+  const formatSettings = useFormatSettings()
+  const source = company ? formatSettings.company : formatSettings.settings
 
+  // `timeZone` is only for calendar days stored without a zone ("2026-12-14"), read as UTC.
   const dates = (timeZone?: string): DateSettings => ({
+    ...source.value,
     locale: locale.value as AppLocale,
-    dateFormat: settings.value.dateFormat,
-    monthName: settings.value.monthName,
-    timeZone: timeZone && isValidTimeZone(timeZone) ? timeZone : settings.value.timeZone,
+    timeZone: timeZone && isValidTimeZone(timeZone) ? timeZone : source.value.timeZone,
   })
 
   return {
@@ -27,10 +30,13 @@ export function useFormat() {
     riel: formatRiel,
     money: (amount: number, currency: Currency) => formatMoney(amount, currency),
     date: (value: DateInput, timeZone?: string) => formatDate(value, dates(timeZone)),
-    shortDate: (value: DateInput, timeZone?: string) => formatShortDate(value, dates(timeZone)),
-    time: (value: DateInput, timeZone?: string) => formatTime(value, dates(timeZone)),
-    dateTime: (value: DateInput, timeZone?: string) => formatDateTime(value, dates(timeZone)),
+    time: (value: DateInput) => formatTime(value, dates()),
+    dateTime: (value: DateInput) => formatDateTime(value, dates()),
     dateRange: (start: DateInput, end: DateInput, timeZone?: string) => formatDateRange(start, end, dates(timeZone)),
-    relativeTime: (value: DateInput, timeZone?: string) => formatRelativeTime(value, dates(timeZone)),
+    relativeTime: (value: DateInput) => formatRelativeTime(value, dates()),
+    /** Chart axis labels only. */
+    axisDate: (value: DateInput) => formatAxisDate(value, dates()),
+    /** Chart axis labels only. */
+    axisHour: (value: DateInput) => formatAxisHour(value, dates()),
   }
 }
