@@ -221,14 +221,17 @@ function monthFirst(s: DateSettings): boolean {
   return s.dateFormat === 'MMM D, YYYY' && s.locale === 'en'
 }
 
-/** Day and month without the year: `13 Dec` · `Dec 13` · `13/12` · `12-13`. */
+/**
+ * Day and month without the year: `13 Dec` · `Dec 13` · `13/12`. YYYY-MM-DD keeps the full
+ * date, because `12-13` reads as a range.
+ */
 function dayMonth(p: DayParts, s: DateSettings): string {
   const d = String(Number(p.day))
   switch (s.dateFormat) {
     case 'D MMM YYYY':
     case 'MMM D, YYYY': return monthFirst(s) ? `${p.monthName} ${d}` : `${d} ${p.monthName}`
     case 'DD/MM/YYYY': return `${p.day}/${p.month}`
-    case 'YYYY-MM-DD': return `${p.month}-${p.day}`
+    case 'YYYY-MM-DD': return fullDate(p, s)
   }
 }
 
@@ -250,8 +253,9 @@ export function formatDate(value: DateInput, s: DateSettings): string {
 }
 
 /**
- * Date without the year, for tables and charts: `13 Dec` · `Dec 13` · `13/12` · `12-13`.
- * Shows the full date when the value isn't in the current year (relative to `now`).
+ * Date without the year, for tables and charts: `13 Dec` · `Dec 13` · `13 December` · `13/12`.
+ * YYYY-MM-DD always shows the full date (`2026-12-13`). Any format shows the full date when
+ * the value isn't in the current year (relative to `now`).
  */
 export function formatShortDate(value: DateInput, s: DateSettings, now: DateInput = new Date()): string {
   const p = partsOf(toDate(value), s)
