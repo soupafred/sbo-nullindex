@@ -141,5 +141,37 @@
       "title": "Session Expired",
       "text": "For your security, we signed you out after a period of inactivity. Sign in again to pick up where you left off."
     }
+  },
+  "landing": {
+    "signIn": "Sign In",
+    "getStarted": "Get Started",
+    "howItWorks": "See How It Works",
+    "nav": {
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "services": {
+      "eyebrow": "What you can do",
+      "title": "Two services, one place to run them.",
+      "number": "Service {n}",
+      "ticket": "Create events, sell tickets and check guests in at the door.",
+      "coupon": "Issue, share and redeem coupons, linked to your events."
+    },
+    "stats": {
+      "eventsRun": "Events run",
+      "ticketsScanned": "Tickets scanned",
+      "couponsRedeemed": "Coupons redeemed",
+      "companies": "Companies"
+    },
+    "cta": {
+      "title": "Ready to run your next event?",
+      "text": "Set up your company in a few minutes.",
+      "contactSales": "Contact Sales"
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "text": "This link may be wrong, or the page may have moved.",
+    "goHome": "Go To Home"
   }
 }
