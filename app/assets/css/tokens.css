@@ -32,6 +32,7 @@
   --neutral-100: #ebeeee;
   --neutral-150: #e2e6e6;
   --neutral-175: #d9dede;
+  --neutral-185: #d1d7d7;
   --neutral-200: #c9cfcf;
   --neutral-300: #a9b1b2;
   --neutral-400: #858e90;
@@ -120,6 +121,8 @@
   --bg-hover: light-dark(var(--neutral-100), var(--neutral-800)); /* clickable rows and list items; neutral only */
   --bg-selected: light-dark(var(--mint-100), var(--mint-950)); /* selected row, always with the accent bar and a checked box */
   --bg-table-header: light-dark(var(--neutral-150), var(--neutral-875));
+  --bg-skeleton: light-dark(var(--neutral-185), var(--neutral-800)); /* loading placeholders, visible on canvas and raised */
+  --bg-skeleton-shimmer: light-dark(var(--neutral-100), var(--neutral-850)); /* shimmer band over a skeleton, used at 50% */
 
   /* Border */
   --border-default: light-dark(var(--neutral-150), var(--neutral-750));

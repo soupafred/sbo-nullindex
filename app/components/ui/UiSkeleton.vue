@@ -22,7 +22,7 @@ const { shape = 'line' } = defineProps<{ shape?: 'line' | 'circle' | 'block' }>(
   display: block;
   flex: none;
   overflow: hidden;
-  background: var(--action-secondary);
+  background: var(--bg-skeleton);
 }
 .line { width: 160px; height: 12px; border-radius: var(--radius-xs); }
 .circle { width: 32px; height: 32px; border-radius: var(--radius-full); }
@@ -33,7 +33,7 @@ const { shape = 'line' } = defineProps<{ shape?: 'line' | 'circle' | 'block' }>(
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg-raised) 50%, transparent), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg-skeleton-shimmer) 50%, transparent), transparent);
   transform: translateX(-100%);
   animation: shimmer var(--duration-shimmer) var(--easing-linear) infinite;
 }
