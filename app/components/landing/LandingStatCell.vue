@@ -31,7 +31,8 @@ defineProps<{ label: string, value?: string }>()
   gap: var(--space-8);
   min-width: 0;
   padding: var(--space-24) var(--space-32);
-  background: var(--bg-raised);
+  /* The strip can set the cell fill (inset panel in dark mode). */
+  background: var(--stat-cell-bg, var(--bg-raised));
 }
 p { margin: 0; }
 .label { color: var(--text-secondary); }

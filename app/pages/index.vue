@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /*
  * Landing page. The top bar and the hero are dark in both themes, then the stats strip, a
- * dark call-to-action band and the footer on the page canvas.
+ * dark call-to-action band and the footer on the page canvas. In dark mode the page is raised
+ * and the hero, stats strip and band become bordered inset panels on the canvas color.
  * Mobile-first: from tablet (768) the services sit side by side and the stats are 2 × 2; from
  * 1024 the top links join the bar and the stats and the band go in one row; from 1280 the
  * hero copy and the services sit side by side.
@@ -224,6 +225,21 @@ h1, h2, p { margin: 0; }
 
 .footer { margin-top: auto; border-top: 1px solid var(--border-default); background: var(--bg-raised); }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); min-height: 72px; color: var(--text-secondary); font: var(--type-label-md); }
+
+/*
+ * Dark mode (whole page): the page is raised, and the hero, stats strip and band are inset
+ * panels on the canvas color with a border. Light mode keeps the canvas page above.
+ */
+:root[data-theme="dark"] .landing { background: var(--bg-raised); }
+:root[data-theme="dark"] .hero { border-bottom: 1px solid var(--border-default); }
+:root[data-theme="dark"] .stats { --stat-cell-bg: var(--bg-canvas); }
+:root[data-theme="dark"] .band { border: 1px solid var(--border-default); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .landing { background: var(--bg-raised); }
+  :root:not([data-theme]) .hero { border-bottom: 1px solid var(--border-default); }
+  :root:not([data-theme]) .stats { --stat-cell-bg: var(--bg-canvas); }
+  :root:not([data-theme]) .band { border: 1px solid var(--border-default); }
+}
 
 @media (min-width: 1024px) {
   .container { width: min(1216px, 100% - 2 * var(--space-32)); }
