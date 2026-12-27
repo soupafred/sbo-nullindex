@@ -151,16 +151,16 @@
       "contact": "Contact"
     },
     "services": {
-      "eyebrow": "What you can do",
+      "eyebrow": "What You Can Do",
       "title": "Two services, one place to run them.",
       "number": "Service {n}",
       "ticket": "Create events, sell tickets and check guests in at the door.",
       "coupon": "Issue, share and redeem coupons, linked to your events."
     },
     "stats": {
-      "eventsRun": "Events run",
-      "ticketsScanned": "Tickets scanned",
-      "couponsRedeemed": "Coupons redeemed",
+      "eventsRun": "Events Run",
+      "ticketsScanned": "Tickets Scanned",
+      "couponsRedeemed": "Coupons Redeemed",
       "companies": "Companies"
     },
     "cta": {
@@ -175,8 +175,8 @@
     "goHome": "Go To Home"
   },
   "notReady": {
-    "title": "This Page Isn't Ready Yet",
-    "text": "We're still building {page}. Please check back later."
+    "title": "This Page Isn’t Ready Yet",
+    "text": "We’re still building {page}. Please check back later."
   },
   "sitePages": {
     "ticket": "Ticket",
