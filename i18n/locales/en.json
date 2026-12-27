@@ -173,5 +173,16 @@
     "title": "Page Not Found",
     "text": "This link may be wrong, or the page may have moved.",
     "goHome": "Go To Home"
+  },
+  "notReady": {
+    "title": "This Page Isn't Ready Yet",
+    "text": "We're still building {page}. Please check back later."
+  },
+  "sitePages": {
+    "ticket": "Ticket",
+    "coupon": "Coupon",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "howItWorks": "How It Works"
   }
 }

@@ -3,11 +3,17 @@
  * Page Not Found, signed out: logo and language switch on top, the pixel "404", a title, one
  * line on what may have happened, then Go To Home and Back. Back returns to the previous page
  * when there is one in this tab, else goes home.
+ * Not Ready Yet is the same page for a site page that isn't built: pixel "SOON", and the line
+ * names the page.
  */
+const { sitePage = undefined } = defineProps<{ sitePage?: SitePage }>()
 const { t } = useI18n()
 const router = useRouter()
 
-useHead({ title: () => t('notFound.title') })
+const title = computed(() => sitePage ? t('notReady.title') : t('notFound.title'))
+const text = computed(() => sitePage ? t('notReady.text', { page: t(`sitePages.${sitePage}`) }) : t('notFound.text'))
+
+useHead({ title: () => title.value })
 
 function goHome() {
   clearError({ redirect: '/' })
@@ -37,12 +43,12 @@ function back() {
       <LanguageSwitch />
     </header>
     <main class="content">
-      <NotFoundPixelWord />
+      <NotFoundPixelWord :word="sitePage ? 'SOON' : '404'" />
       <div class="text">
         <h1 class="type-heading-xl">
-          {{ t('notFound.title') }}
+          {{ title }}
         </h1>
-        <p>{{ t('notFound.text') }}</p>
+        <p>{{ text }}</p>
       </div>
       <div class="actions">
         <UiButton @click="goHome">

@@ -7,14 +7,24 @@ test('landing links to sign in and to site pages that are not built yet', async 
 
   await page.getByRole('link', { name: 'Pricing' }).click()
   await expect(page).toHaveURL(/\/pricing$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page Not Found')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This Page Isn\'t Ready Yet')
+  await expect(page.getByText('We\'re still building Pricing. Please check back later.')).toBeVisible()
 
   await page.getByRole('button', { name: 'Back' }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every event starts with Something.')
 })
 
-for (const path of ['/pricing', '/how-it-works', '/no/such/page', '/acme/unknown']) {
+for (const [path, name] of [['/pricing', 'Pricing'], ['/how-it-works', 'How It Works'], ['/ticket', 'Ticket']]) {
+  test(`${path} is Not Ready Yet with a 404 status`, async ({ page }) => {
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This Page Isn\'t Ready Yet')
+    await expect(page.getByText(`We're still building ${name}.`, { exact: false })).toBeVisible()
+  })
+}
+
+for (const path of ['/no/such/page', '/acme/unknown']) {
   test(`${path} is Not Found with a 404 status`, async ({ page }) => {
     const response = await page.goto(path)
     expect(response?.status()).toBe(404)
